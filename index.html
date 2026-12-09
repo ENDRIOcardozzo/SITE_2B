@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f9fc">
+<title>Entrar | 2B — A Turma</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+:root {
+    --navy: #183653;
+    --blue: #315f91;
+    --blue-light: #edf4fc;
+    --background: #f5f7fb;
+    --white: #ffffff;
+    --text: #243449;
+    --gray: #8290a3;
+    --border: #e5eaf1;
+    --green: #269b78;
+    --shadow: 0 20px 60px rgba(30, 55, 85, .09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    background: var(--navy);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.header-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--gray);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px 60px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1030px;
+    min-height: 570px;
+    background: var(--white);
+    border-radius: 25px;
+    overflow: visible;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: var(--shadow);
+}
+
+.left-panel {
+    background: linear-gradient(145deg, #183653, #315f91);
+    padding: 55px 45px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 25px 0 0 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-panel::before,
+.left-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.left-panel::before {
+    width: 380px;
+    height: 380px;
+    right: -160px;
+    top: -100px;
+}
+
+.left-panel::after {
+    width: 280px;
+    height: 280px;
+    right: -100px;
+    top: -50px;
+}
+
+.left-content {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    color: #b9d2ee;
+    margin-bottom: 25px;
+}
+
+.left-panel h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.left-panel h1 span {
+    color: #a9d5ff;
+}
+
+.left-panel p {
+    color: #d3e1ef;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 340px;
+}
+
+.left-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d3e1ef;
+    font-size: 12px;
+}
+
+.left-bottom i {
+    font-size: 22px;
+    color: #a9d5ff;
+}
+
+.right-panel {
+    padding: 55px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-heading {
+    margin-bottom: 32px;
+}
+
+.form-heading .tag {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 12px;
+}
+
+.form-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    color: var(--navy);
+    margin-bottom: 9px;
+}
+
+.form-heading p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+/* CAMPOS CORRIGIDOS */
+
+.field {
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.field:focus-within {
+    z-index: 20;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: #40536b;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.input-wrapper > i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8c9bad;
+    font-size: 17px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+input {
+    width: 100%;
+    height: 51px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 0 15px 0 44px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: #fbfcfe;
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--blue);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(49,95,145,.08);
+}
+
+input::placeholder {
+    color: #aab4c1;
+}
+
+.suggestions {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    box-shadow: 0 12px 30px rgba(30,55,85,.12);
+    z-index: 30;
+    max-height: 170px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.suggestions.active {
+    display: block;
+}
+
+.suggestion-item {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 11px 12px;
+    border-radius: 7px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.suggestion-item:hover {
+    background: var(--blue-light);
+    color: var(--blue);
+}
+
+.suggestion-item i {
+    color: var(--blue);
+}
+
+.no-results {
+    padding: 13px;
+    font-size: 12px;
+    color: var(--gray);
+    text-align: center;
+}
+
+.helper {
+    font-size: 10px;
+    color: var(--gray);
+    margin-top: 8px;
+}
+
+.enter-button {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 11px;
+    background: var(--navy);
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 7px;
+    transition: .2s;
+}
+
+.enter-button:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(24,54,83,.18);
+}
+
+.error-message {
+    display: none;
+    background: #fff0f0;
+    border: 1px solid #f5d4d4;
+    color: #b64040;
+    padding: 11px;
+    border-radius: 9px;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    color: #9aa6b5;
+    font-size: 10px;
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 20px 6%;
+    }
+
+    .header-label {
+        font-size: 9px;
+    }
+
+    main {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        border-radius: 20px;
+    }
+
+    .left-panel {
+        min-height: 220px;
+        padding: 30px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .left-panel h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+    }
+
+    .left-panel p {
+        font-size: 12px;
+    }
+
+    .left-bottom {
+        margin-top: 20px;
+    }
+
+    .right-panel {
+        padding: 35px 25px;
+    }
+
+    .form-heading h2 {
+        font-size: 24px;
+    }
+}
+
+@media(max-width: 380px) {
+    .header-label {
+        display: none;
+    }
+
+    .left-panel h1 {
+        font-size: 27px;
+    }
+
+    .right-panel {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">2B</div>
+        <span>A TURMA</span>
+    </div>
+    <div class="header-label">NOSSA TURMA • 2026</div>
+</header>
+
+<main>
+    <div class="container">
+
+        <section class="left-panel">
+            <div class="left-content">
+                <div class="eyebrow">BEM-VINDO À NOSSA COMUNIDADE</div>
+                <h1>Uma sala.<br>Várias histórias.<br><span>Uma só 2B.</span></h1>
+                <p>
+                    Conheça as pessoas, descubra as personalidades
+                    e relembre os momentos que fazem da nossa turma
+                    algo único.
+                </p>
+            </div>
+
+            <div class="left-bottom">
+                <i class="bi bi-people-fill"></i>
+                <span>Feito para os alunos da turma 2B</span>
+            </div>
+        </section>
+
+        <section class="right-panel">
+
+            <div class="form-heading">
+                <div class="tag">ACESSO À TURMA</div>
+                <h2>Vamos entrar?</h2>
+                <p>Informe seu nome e sua equipe para acessar o espaço da 2B.</p>
+            </div>
+
+            <div id="errorMessage" class="error-message">
+                Confira seu nome e sua equipe.
+            </div>
+
+            <form id="loginForm" autocomplete="off">
+
+                <div class="field">
+                    <label for="studentName">Nome do aluno</label>
+
+                    <div class="input-wrapper">
+                        <i class="bi bi-person"></i>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Digite seu nome..."
+                            autocomplete="off"
+                        >
+
+                        <div id="nameSuggestions" class="suggestions"></div>
+                    </div>
+
+                    <div class="helper">
+                        Comece a digitar e selecione seu nome na lista.
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="teamName">Sua equipe</label>
+
+                    <div class="input-wrapper">
+                        <i class="bi bi-people"></i>
+
+                        <input
+                            type="text"
+                            id="teamName"
+                            placeholder="Digite ou selecione sua equipe..."
+                            autocomplete="off"
+                        >
+
+                        <div id="teamSuggestions" class="suggestions"></div>
+                    </div>
+
+                    <div class="helper">
+                        Escolha uma das 6 equipes da turma.
+                    </div>
+                </div>
+
+                <button type="submit" class="enter-button">
+                    ENTRAR NA TURMA <i class="bi bi-arrow-right"></i>
+                </button>
+
+            </form>
+        </section>
+
+    </div>
+</main>
+
+<footer class="footer">
+    © 2026 • 2B — A TURMA • Todos os momentos fazem parte da nossa história.
+</footer>
+
+<script>
+const alunos = [
+    "Alexandre Rolim",
+    "Gabriel Pacheco Borges",
+    "Luisa Carlotto",
+    "Mirella Grubel",
+    "Heloise Andrade",
+    "Arthur Antonio Perussolo dos Santos",
+    "Julia Bonato",
+    "Felipe Ceciliano",
+    "Ticiane Cheva",
+    "Fabio Fecher dos Martires",
+    "Lucas Gabriel",
+    "Ester Gabriela da Silva",
+    "Iara Maria Garrett Bernardes",
+    "Gabriely Garvao",
+    "Leticia Kuchaki",
+    "Vitor Loffler",
+    "Caio Matos",
+    "Enzo Maurício",
+    "Gustavo Mayer Bach",
+    "Lucas Mello",
+    "Kaio Mocellin",
+    "Daniel Nunes",
+    "Leonardo Paizani",
+    "Paula Pereira Corá",
+    "Mateus Perin",
+    "Giulia Portella Veiga",
+    "Davi Robes",
+    "Beatriz Suntak Ferreira",
+    "Guilherme Timoteo da Silva",
+    "Nikolas de Paula",
+    "Isabella Wojakevicz",
+    "Luiz Felipe Zampier",
+    "Lucas Welber"
+];
+
+const equipes = [
+    "Equipe 1",
+    "Equipe 2",
+    "Equipe 3",
+    "Equipe 4",
+    "Equipe 5",
+    "Equipe 6"
+];
+
+const studentInput = document.getElementById("studentName");
+const teamInput = document.getElementById("teamName");
+const nameSuggestions = document.getElementById("nameSuggestions");
+const teamSuggestions = document.getElementById("teamSuggestions");
+const errorMessage = document.getElementById("errorMessage");
+
+function normalizar(texto) {
+    return texto.normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .toLowerCase();
+}
+
+function mostrarSugestoes(input, container, lista, tipo) {
+    const busca = normalizar(input.value);
+
+    container.innerHTML = "";
+
+    const resultados = busca
+        ? lista.filter(item => normalizar(item).includes(busca))
+        : lista;
+
+    if (resultados.length === 0) {
+        container.innerHTML =
+            '<div class="no-results">Nenhuma opção encontrada.</div>';
+
+        container.classList.add("active");
+        return;
+    }
+
+    resultados.slice(0, 10).forEach(item => {
+        const botao = document.createElement("button");
+
+        botao.type = "button";
+        botao.className = "suggestion-item";
+
+        const icone = document.createElement("i");
+        icone.className = tipo === "aluno"
+            ? "bi bi-person-circle"
+            : "bi bi-people-fill";
+
+        const texto = document.createElement("span");
+        texto.textContent = item;
+
+        botao.appendChild(icone);
+        botao.appendChild(texto);
+
+        botao.addEventListener("mousedown", function(event) {
+            event.preventDefault();
+
+            input.value = item;
+            container.classList.remove("active");
+            errorMessage.classList.remove("show");
+        });
+
+        container.appendChild(botao);
+    });
+
+    container.classList.add("active");
+}
+
+studentInput.addEventListener("input", function() {
+    mostrarSugestoes(
+        studentInput,
+        nameSuggestions,
+        alunos,
+        "aluno"
+    );
+});
+
+teamInput.addEventListener("input", function() {
+    mostrarSugestoes(
+        teamInput,
+        teamSuggestions,
+        equipes,
+        "equipe"
+    );
+});
+
+studentInput.addEventListener("focus", function() {
+    teamSuggestions.classList.remove("active");
+
+    mostrarSugestoes(
+        studentInput,
+        nameSuggestions,
+        alunos,
+        "aluno"
+    );
+});
+
+teamInput.addEventListener("focus", function() {
+    nameSuggestions.classList.remove("active");
+
+    mostrarSugestoes(
+        teamInput,
+        teamSuggestions,
+        equipes,
+        "equipe"
+    );
+});
+
+/* Fecha a lista quando o usuário sai do campo */
+studentInput.addEventListener("blur", function() {
+    setTimeout(() => {
+        nameSuggestions.classList.remove("active");
+    }, 120);
+});
+
+teamInput.addEventListener("blur", function() {
+    setTimeout(() => {
+        teamSuggestions.classList.remove("active");
+    }, 120);
+});
+
+/* Fecha as sugestões ao clicar fora */
+document.addEventListener("click", function(event) {
+    if (!event.target.closest("#studentName") &&
+        !event.target.closest("#nameSuggestions")) {
+        nameSuggestions.classList.remove("active");
+    }
+
+    if (!event.target.closest("#teamName") &&
+        !event.target.closest("#teamSuggestions")) {
+        teamSuggestions.classList.remove("active");
+    }
+});
+
+/* Login */
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const nome = alunos.find(item =>
+        normalizar(item) === normalizar(studentInput.value)
+    );
+
+    const equipe = equipes.find(item =>
+        normalizar(item) === normalizar(teamInput.value)
+    );
+
+    if (!nome || !equipe) {
+        errorMessage.textContent =
+            "Confira o nome e selecione uma das seis equipes.";
+
+        errorMessage.classList.add("show");
+        return;
+    }
+
+    sessionStorage.setItem("aluno2B", nome);
+    sessionStorage.setItem("equipe2B", equipe);
+
+    window.location.href = "inicio.html";
+});
+</script>
+
+</body>
+</html>

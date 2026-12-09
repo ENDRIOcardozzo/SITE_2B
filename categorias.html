@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categorias | 2B — A TURMA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+:root {
+    --navy: #172b43;
+    --blue: #315d86;
+    --background: #f5f7fa;
+    --white: #ffffff;
+    --text: #26364a;
+    --gray: #8290a1;
+    --border: #e8edf2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 255px;
+    background: var(--navy);
+    color: white;
+    padding: 28px 18px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.logo {
+    padding: 0 12px 35px;
+}
+
+.logo h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #9db3c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.menu-title {
+    color: #8da2b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.menu a {
+    color: #c2cfdb;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #29445f;
+    color: white;
+}
+
+.menu a.active {
+    border-left: 3px solid #6bc5a8;
+}
+
+.menu i {
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.logout {
+    width: 100%;
+    border: 1px solid #40566d;
+    background: transparent;
+    color: #d6e0e9;
+    padding: 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.logout:hover {
+    background: #29445f;
+}
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 38px 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.page-label {
+    color: var(--gray);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.topbar h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 29px;
+    color: var(--navy);
+}
+
+.user {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.user i {
+    font-size: 19px;
+    color: var(--blue);
+}
+
+.intro {
+    background: linear-gradient(120deg, #1c3854, #315d86);
+    border-radius: 17px;
+    padding: 29px 32px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.intro small {
+    color: #b8d0e4;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+
+.intro h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    margin: 9px 0;
+}
+
+.intro p {
+    color: #d1dfeb;
+    font-size: 14px;
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 17px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    color: var(--navy);
+}
+
+.section-heading span {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 185px;
+    transition: .2s;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #172b4310;
+}
+
+.category-icon {
+    width: 42px;
+    height: 42px;
+    background: #edf3f8;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 20px;
+    margin-bottom: 17px;
+}
+
+.category-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+    color: var(--navy);
+}
+
+.category-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.category-members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.category-members span {
+    background: #edf5f2;
+    color: #26765f;
+    border: 1px solid #d7ebe3;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.category-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #a07130;
+    background: #fff7e9;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.category-status.defined {
+    color: #23765e;
+    background: #e8f6f0;
+}
+
+.notice {
+    margin-top: 28px;
+    padding: 17px 19px;
+    border: 1px solid #dce8f0;
+    background: #f0f6fa;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    color: #49657e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.notice i {
+    font-size: 19px;
+}
+
+@media (max-width: 1050px) {
+    .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 72px;
+        padding: 22px 9px;
+    }
+
+    .logo {
+        padding: 0 0 30px;
+        text-align: center;
+    }
+
+    .logo h2 {
+        font-size: 15px;
+    }
+
+    .logo span,
+    .menu-title,
+    .menu a span,
+    .logout span {
+        display: none;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .menu i {
+        font-size: 20px;
+    }
+
+    .logout {
+        padding: 12px 5px;
+    }
+
+    .main {
+        margin-left: 72px;
+        width: calc(100% - 72px);
+        padding: 25px 17px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .user {
+        font-size: 0;
+        padding: 10px;
+    }
+
+    .user i {
+        font-size: 20px;
+    }
+
+    .intro {
+        padding: 23px;
+    }
+
+    .intro h2 {
+        font-size: 20px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>2B.</h2>
+            <span>A TURMA</span>
+        </div>
+
+        <div class="menu-title">MENU PRINCIPAL</div>
+
+        <nav class="menu">
+            <a href="inicio.html">
+                <i class="bi bi-grid"></i>
+                <span>Início</span>
+            </a>
+
+            <a href="alunos.html">
+                <i class="bi bi-people"></i>
+                <span>Alunos</span>
+            </a>
+
+            <a href="categorias.html" class="active">
+                <i class="bi bi-award"></i>
+                <span>Categorias</span>
+            </a>
+
+            <a href="galeria.html">
+                <i class="bi bi-images"></i>
+                <span>Galeria</span>
+            </a>
+
+            <a href="sobre.html">
+                <i class="bi bi-info-circle"></i>
+                <span>Sobre a turma</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="logout" onclick="sair()">
+                <i class="bi bi-box-arrow-left"></i>
+                <span> Sair da conta</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="page-label">2B — A TURMA</div>
+                <h1>Categorias da turma</h1>
+            </div>
+
+            <div class="user">
+                <i class="bi bi-person-circle"></i>
+                <span id="nomeUsuario">Aluno</span>
+            </div>
+        </header>
+
+        <section class="intro">
+            <small>UM POUCO DA NOSSA IDENTIDADE</small>
+            <h2>Cada pessoa tem seu jeito de ser.</h2>
+            <p>
+                Aqui ficam as categorias especiais da turma 2B.
+                Os nomes são adicionados conforme as escolhas da turma.
+            </p>
+        </section>
+
+        <div class="section-heading">
+            <h2>As categorias</h2>
+            <span>5 categorias</span>
+        </div>
+
+        <section class="categories">
+
+            <!-- MAIS RESENHA -->
+            <article class="category-card">
+                <div class="category-icon"><i class="bi bi-chat-dots"></i></div>
+                <h3>Mais resenha</h3>
+                <p>A pessoa que sempre deixa o ambiente mais divertido.</p>
+
+                <div class="category-members">
+                    <span>Endrio Vinicius Cardoso</span>
+                    <span>Heloise Andrade</span>
+                    <span>Lucas Welber</span>
+                    <span>Daniel Nunes</span>
+                    <span>Caio Matos</span>
+                    <span>Ester Gabriela da Silva</span>
+                    <span>Ticiane Cheva</span>
+                    <span>Nikolas de Paula</span>
+                </div>
+
+                <span class="category-status defined">
+                    <i class="bi bi-check-circle-fill"></i>
+                    8 alunos definidos
+                </span>
+            </article>
+
+            <!-- MAIS AGITADO -->
+            <article class="category-card">
+                <div class="category-icon"><i class="bi bi-lightning-charge"></i></div>
+                <h3>Mais agitado(a)</h3>
+                <p>Quem está sempre cheio de energia.</p>
+
+                <div class="category-members">
+                    <span>Nikolas de Paula</span>
+                    <span>Gustavo Mayer Bach</span>
+                </div>
+
+                <span class="category-status defined">
+                    <i class="bi bi-check-circle-fill"></i>
+                    2 alunos definidos
+                </span>
+            </article>
+
+            <!-- MAIS ENGRAÇADO -->
+            <article class="category-card">
+                <div class="category-icon"><i class="bi bi-emoji-laughing"></i></div>
+                <h3>Mais engraçado(a)</h3>
+                <p>Quem sempre consegue arrancar risadas da turma.</p>
+
+                <div class="category-members">
+                    <span>Daniel Nunes</span>
+                    <span>Endrio Vinicius Cardoso</span>
+                    <span>Lucas Mello</span>
+                    <span>Heloise Andrade</span>
+                    <span>Nikolas de Paula</span>
+                    <span>Caio Matos</span>
+                    <span>Gustavo Mayer Bach</span>
+                    <span>Ticiane Cheva</span>
+                </div>
+
+                <span class="category-status defined">
+                    <i class="bi bi-check-circle-fill"></i>
+                    8 alunos definidos
+                </span>
+            </article>
+
+            <!-- MAIS PARCEIRO: TODOS OS 33 ALUNOS -->
+            <article class="category-card">
+                <div class="category-icon"><i class="bi bi-heart"></i></div>
+                <h3>Mais parceiro(a)</h3>
+                <p>Uma turma inteira que representa amizade, união e parceria.</p>
+
+                <div class="category-members">
+                    <span>Alexandre Rolim</span>
+                    <span>Gabriel Pacheco Borges</span>
+                    <span>Luisa Carlotto</span>
+                    <span>Mirella Grubel</span>
+                    <span>Heloise Andrade</span>
+                    <span>Arthur Antonio Perussolo dos Santos</span>
+                    <span>Julia Bonato</span>
+                    <span>Felipe Ceciliano</span>
+                    <span>Ticiane Cheva</span>
+                    <span>Fabio Fecher dos Martires</span>
+                    <span>Lucas Gabriel</span>
+                    <span>Ester Gabriela da Silva</span>
+                    <span>Iara Maria Garrett Bernardes</span>
+                    <span>Gabriely Garvao</span>
+                    <span>Leticia Kuchaki</span>
+                    <span>Vitor Loffler</span>
+                    <span>Caio Matos</span>
+                    <span>Enzo Maurício</span>
+                    <span>Gustavo Mayer Bach</span>
+                    <span>Lucas Mello</span>
+                    <span>Kaio Mocellin</span>
+                    <span>Daniel Nunes</span>
+                    <span>Leonardo Paizani</span>
+                    <span>Paula Pereira Corá</span>
+                    <span>Mateus Perin</span>
+                    <span>Giulia Portella Veiga</span>
+                    <span>Davi Robes</span>
+                    <span>Beatriz Suntak Ferreira</span>
+                    <span>Guilherme Timoteo da Silva</span>
+                    <span>Nikolas de Paula</span>
+                    <span>Isabella Wojakevicz</span>
+                    <span>Luiz Felipe Zampier</span>
+                    <span>Lucas Welber</span>
+                </div>
+
+                <span class="category-status defined">
+                    <i class="bi bi-check-circle-fill"></i>
+                    33 alunos — turma inteira
+                </span>
+            </article>
+
+            <!-- MAIS PONTUAL -->
+            <article class="category-card">
+                <div class="category-icon"><i class="bi bi-clock-history"></i></div>
+                <h3>Mais pontual</h3>
+                <p>Quem está sempre no horário e não costuma se atrasar.</p>
+
+                <div class="category-members">
+                    <span>Fabio Fecher dos Martires</span>
+                </div>
+
+                <span class="category-status defined">
+                    <i class="bi bi-check-circle-fill"></i>
+                    1 aluno definido
+                </span>
+            </article>
+
+        </section>
+
+        <div class="notice">
+            <i class="bi bi-info-circle"></i>
+            <p>
+                <strong>Importante:</strong> as categorias “Mais resenha” e
+                “Mais engraçado(a)” já possuem 8 alunos definidos.
+                A categoria “Mais parceiro(a)” inclui toda a turma.
+                A categoria “Mais pontual” já possui Fabio Fecher dos Martires.
+                A categoria “Mais agitado(a)” já possui Nikolas de Paula e Gustavo Mayer Bach.
+            </p>
+        </div>
+
+    </main>
+</div>
+
+<script>
+if (!sessionStorage.getItem('aluno2B') || !sessionStorage.getItem('equipe2B')) {
+    window.location.href = 'index.html';
+}
+
+document.getElementById('nomeUsuario').textContent =
+    sessionStorage.getItem('aluno2B') || 'Aluno';
+
+function sair() {
+    sessionStorage.removeItem('aluno2B');
+    sessionStorage.removeItem('equipe2B');
+    window.location.href = 'index.html';
+}
+</script>
+
+</body>
+</html>
