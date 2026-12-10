@@ -799,10 +799,40 @@ const alunos = [
 ];
 
 const instagramPorAluno = {
+    "Heloise Andrade": "https://www.instagram.com/helo_andrade.0",
+    "Nikolas de Paula": "https://www.instagram.com/nicolaspaularamos",
+    "Luiz Felipe Zampier": "https://www.instagram.com/zampier__09",
+    "Felipe Ceciliano": "https://www.instagram.com/cecilianof_",
+    "Giulia Portella Veiga": "https://www.instagram.com/giu.port",
+    "Julia Bonato": "https://www.instagram.com/juh.bonato",
+    "Daniel Nunes": "https://www.instagram.com/nunesz05",
+    "Caio Matos": "https://www.instagram.com/coutinho_crm",
+    "Enzo Maurício": "https://www.instagram.com/enzo__xvz",
+    "Ester Gabriela da Silva": "https://www.instagram.com/esteergabi",
+    "Mirella Grubel": "https://www.instagram.com/grubel_mirella",
+    "Isabella Wojakevicz": "https://www.instagram.com/isa.wojakevicz",
+    "Leonardo Paizani": "https://www.instagram.com/paizani07",
+    "Mateus Perin": "https://www.instagram.com/mateusperin._",
+    "Fabio Fecher dos Martires": "https://www.instagram.com/icefaloff",
+    "Leticia Kuchaki": "https://www.instagram.com/leticia.kuchakii",
+    "Luisa Carlotto": "https://www.instagram.com/carlotto.luisa",
+    "Lucas Mello": "https://www.instagram.com/lcszxm_",
+    "Guilherme Timoteo da Silva": "https://www.instagram.com/g_timotim",
+
     "Ticiane Cheva": "https://www.instagram.com/ticixzkk/",
-    "Fabio Fecher dos Martires": "https://www.instagram.com/ofecher/",
-    "Leonardo Paizani": "https://www.instagram.com/paizani07/",
-    "Mateus Perin": "https://www.instagram.com/mateusperim._/"
+    "Endrio Vinicius Cardoso": "",
+    "Gabriel Pacheco Borges": "",
+    "Alexandre Rolim": "",
+    "Davi Robes": "",
+    "Paula Pereira Corá": "",
+    "Gustavo Mayer Bach": "",
+    "Vitor Loffler": "",
+    "Arthur Antonio Perussolo dos Santos": "",
+    "Lucas Gabriel": "",
+    "Gabriely Garvao": "",
+    "Kaio Mocellin": "",
+    "Beatriz Suntak Ferreira": "",
+    "Iara Maria Garrett Bernardes": ""
 };
 
 const dadosAlunos = alunos.map(nome => ({
@@ -904,16 +934,15 @@ function renderizarAlunos() {
 
         const instagram = document.createElement("a");
         instagram.className = "instagram-button";
-        instagram.innerHTML = '<i class="bi bi-instagram"></i> Instagram';
 
         if (aluno.instagram) {
+            instagram.innerHTML = '<i class="bi bi-instagram"></i> Instagram';
             instagram.href = aluno.instagram;
             instagram.target = "_blank";
             instagram.rel = "noopener noreferrer";
         } else {
-            instagram.removeAttribute("href");
+            instagram.innerHTML = '<i class="bi bi-instagram"></i> Instagram não cadastrado';
             instagram.setAttribute("aria-disabled", "true");
-            instagram.textContent = "Instagram não cadastrado";
             instagram.style.cursor = "default";
         }
 
