@@ -6,19 +6,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Categorias | 2B — A TURMA</title>
 
+<script>
+(() => {
+    document.documentElement.dataset.theme = localStorage.getItem("tema2B") || "light";
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 <style>
 :root {
-    --navy: #172b43;
-    --blue: #315d86;
-    --background: #f5f7fa;
-    --white: #ffffff;
-    --text: #26364a;
-    --gray: #8290a1;
-    --border: #e8edf2;
+    --navy: #183653;
+    --blue: #315f91;
+    --blue-light: #edf4fc;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #243449;
+    --gray: #8290a3;
+    --border: #e5eaf1;
+    --card-shadow: 0 8px 25px #172b4310;
+}
+
+html[data-theme="dark"] {
+    --navy: #e3edf8;
+    --blue: #8db9eb;
+    --blue-light: #243b55;
+    --background: #101b29;
+    --surface: #182638;
+    --text: #e2eaf3;
+    --gray: #9aabc0;
+    --border: #2b3c50;
+    --card-shadow: 0 8px 25px #00000025;
 }
 
 * {
@@ -31,6 +51,7 @@ body {
     font-family: 'DM Sans', sans-serif;
     background: var(--background);
     color: var(--text);
+    transition: background .2s, color .2s;
 }
 
 .layout {
@@ -40,7 +61,7 @@ body {
 
 .sidebar {
     width: 255px;
-    background: var(--navy);
+    background: #172b43;
     color: white;
     padding: 28px 18px;
     position: fixed;
@@ -155,8 +176,32 @@ body {
     color: var(--navy);
 }
 
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.theme-toggle {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
 .user {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 10px 15px;
@@ -165,6 +210,7 @@ body {
     gap: 10px;
     font-size: 13px;
     font-weight: 600;
+    color: var(--text);
 }
 
 .user i {
@@ -225,7 +271,7 @@ body {
 }
 
 .category-card {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 22px;
@@ -235,13 +281,13 @@ body {
 
 .category-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px #172b4310;
+    box-shadow: var(--card-shadow);
 }
 
 .category-icon {
     width: 42px;
     height: 42px;
-    background: #edf3f8;
+    background: var(--blue-light);
     color: var(--blue);
     display: grid;
     place-items: center;
@@ -300,18 +346,35 @@ body {
 .notice {
     margin-top: 28px;
     padding: 17px 19px;
-    border: 1px solid #dce8f0;
-    background: #f0f6fa;
+    border: 1px solid var(--border);
+    background: var(--blue-light);
     border-radius: 12px;
     display: flex;
     gap: 12px;
-    color: #49657e;
+    color: var(--text);
     font-size: 12px;
     line-height: 1.6;
 }
 
 .notice i {
     font-size: 19px;
+    color: var(--blue);
+}
+
+html[data-theme="dark"] .category-members span {
+    background: #203d38;
+    color: #9be0c9;
+    border-color: #315b50;
+}
+
+html[data-theme="dark"] .category-status.defined {
+    background: #203d38;
+    color: #9be0c9;
+}
+
+html[data-theme="dark"] .category-status:not(.defined) {
+    background: #453923;
+    color: #f1cc83;
 }
 
 @media (max-width: 1050px) {
@@ -364,10 +427,21 @@ body {
     .topbar {
         align-items: flex-start;
         gap: 12px;
+        flex-wrap: wrap;
     }
 
     .topbar h1 {
         font-size: 23px;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .theme-toggle {
+        font-size: 12px;
+        padding: 10px;
     }
 
     .user {
@@ -449,9 +523,15 @@ body {
                 <h1>Categorias da turma</h1>
             </div>
 
-            <div class="user">
-                <i class="bi bi-person-circle"></i>
-                <span id="nomeUsuario">Aluno</span>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="bi bi-moon"></i> Tema escuro
+                </button>
+
+                <div class="user">
+                    <i class="bi bi-person-circle"></i>
+                    <span id="nomeUsuario">Aluno</span>
+                </div>
             </div>
         </header>
 
@@ -471,7 +551,6 @@ body {
 
         <section class="categories">
 
-            <!-- MAIS RESENHA -->
             <article class="category-card">
                 <div class="category-icon"><i class="bi bi-chat-dots"></i></div>
                 <h3>Mais resenha</h3>
@@ -494,7 +573,6 @@ body {
                 </span>
             </article>
 
-            <!-- MAIS AGITADO -->
             <article class="category-card">
                 <div class="category-icon"><i class="bi bi-lightning-charge"></i></div>
                 <h3>Mais agitado(a)</h3>
@@ -511,7 +589,6 @@ body {
                 </span>
             </article>
 
-            <!-- MAIS ENGRAÇADO -->
             <article class="category-card">
                 <div class="category-icon"><i class="bi bi-emoji-laughing"></i></div>
                 <h3>Mais engraçado(a)</h3>
@@ -534,7 +611,6 @@ body {
                 </span>
             </article>
 
-            <!-- MAIS PARCEIRO: TODOS OS 33 ALUNOS -->
             <article class="category-card">
                 <div class="category-icon"><i class="bi bi-heart"></i></div>
                 <h3>Mais parceiro(a)</h3>
@@ -582,7 +658,6 @@ body {
                 </span>
             </article>
 
-            <!-- MAIS PONTUAL -->
             <article class="category-card">
                 <div class="category-icon"><i class="bi bi-clock-history"></i></div>
                 <h3>Mais pontual</h3>
@@ -627,6 +702,28 @@ function sair() {
     sessionStorage.removeItem('equipe2B');
     window.location.href = 'index.html';
 }
+
+const themeToggle = document.getElementById("themeToggle");
+
+function atualizarBotaoTema() {
+    const escuro = document.documentElement.dataset.theme === "dark";
+
+    themeToggle.innerHTML = escuro
+        ? '<i class="bi bi-sun"></i> Tema claro'
+        : '<i class="bi bi-moon"></i> Tema escuro';
+}
+
+themeToggle.addEventListener("click", () => {
+    const temaAtual = document.documentElement.dataset.theme;
+    const novoTema = temaAtual === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = novoTema;
+    localStorage.setItem("tema2B", novoTema);
+
+    atualizarBotaoTema();
+});
+
+atualizarBotaoTema();
 </script>
 
 </body>
