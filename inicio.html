@@ -7,6 +7,13 @@
 <meta name="theme-color" content="#f5f7fb">
 <title>Início | 2B — A Turma</title>
 
+<script>
+(() => {
+    const tema = localStorage.getItem("tema2B") || "light";
+    document.documentElement.dataset.theme = tema;
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,11 +26,26 @@
     --blue-light: #edf4fc;
     --background: #f5f7fb;
     --white: #ffffff;
+    --surface: #ffffff;
     --text: #243449;
     --gray: #8290a3;
     --border: #e5eaf1;
     --green: #269b78;
     --shadow: 0 10px 35px rgba(30,55,85,.06);
+}
+
+html[data-theme="dark"] {
+    --navy: #e3edf8;
+    --blue: #8db9eb;
+    --blue-light: #243b55;
+    --background: #101b29;
+    --white: #182638;
+    --surface: #182638;
+    --text: #e2eaf3;
+    --gray: #9aabc0;
+    --border: #2b3c50;
+    --green: #55c9a3;
+    --shadow: 0 10px 35px rgba(0,0,0,.16);
 }
 
 * {
@@ -36,6 +58,7 @@ body {
     background: var(--background);
     font-family: 'DM Sans', sans-serif;
     color: var(--text);
+    transition: background .25s, color .25s;
 }
 
 button, a {
@@ -47,11 +70,9 @@ button, a {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
-
 .sidebar {
     width: 255px;
-    background: white;
+    background: var(--surface);
     border-right: 1px solid var(--border);
     padding: 28px 18px;
     display: flex;
@@ -73,7 +94,7 @@ button, a {
 .logo-icon {
     width: 43px;
     height: 43px;
-    background: var(--navy);
+    background: #183653;
     color: white;
     border-radius: 13px;
     display: grid;
@@ -101,7 +122,7 @@ button, a {
 .menu-label {
     font-size: 10px;
     font-weight: 800;
-    color: #a1adbb;
+    color: var(--gray);
     letter-spacing: 1.5px;
     padding: 0 12px;
     margin-bottom: 13px;
@@ -115,7 +136,7 @@ button, a {
 
 .nav-link {
     text-decoration: none;
-    color: #718096;
+    color: var(--gray);
     font-size: 13px;
     font-weight: 600;
     display: flex;
@@ -176,8 +197,6 @@ button, a {
     font-size: 10px;
 }
 
-/* MAIN */
-
 .main {
     flex: 1;
     margin-left: 255px;
@@ -187,7 +206,7 @@ button, a {
 .topbar {
     height: 82px;
     padding: 0 45px;
-    background: white;
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -204,7 +223,7 @@ button, a {
 .topbar-right {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .team-badge {
@@ -216,10 +235,11 @@ button, a {
     font-weight: 700;
 }
 
-.logout {
+.logout,
+.theme-toggle {
     background: transparent;
     border: 1px solid var(--border);
-    color: #718096;
+    color: var(--gray);
     border-radius: 8px;
     padding: 9px 13px;
     cursor: pointer;
@@ -232,13 +252,16 @@ button, a {
     border-color: #d04d4d;
 }
 
+.theme-toggle:hover {
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
 .content {
     max-width: 1450px;
     margin: auto;
     padding: 38px 45px 60px;
 }
-
-/* WELCOME */
 
 .welcome {
     display: flex;
@@ -278,8 +301,6 @@ button, a {
     color: var(--blue);
     font-size: 29px;
 }
-
-/* HERO */
 
 .hero {
     background: linear-gradient(115deg, #183653, #315f91);
@@ -327,8 +348,6 @@ button, a {
     color: #d4e3f1;
 }
 
-/* STATS */
-
 .section-title {
     font-family: 'Manrope', sans-serif;
     font-size: 17px;
@@ -344,7 +363,7 @@ button, a {
 }
 
 .stat-card {
-    background: white;
+    background: var(--surface);
     padding: 23px;
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -362,7 +381,7 @@ button, a {
 }
 
 .stat-icon.blue {
-    color: #315f91;
+    color: #6fa5df;
     background: #edf4fc;
 }
 
@@ -388,8 +407,6 @@ button, a {
     color: var(--gray);
 }
 
-/* CATEGORIES */
-
 .categories {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -397,7 +414,7 @@ button, a {
 }
 
 .category-card {
-    background: white;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 23px;
@@ -409,7 +426,7 @@ button, a {
 .category-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow);
-    border-color: #cbd9e9;
+    border-color: var(--blue);
 }
 
 .category-icon {
@@ -436,18 +453,43 @@ button, a {
     color: var(--blue);
 }
 
-/* FOOTER */
-
 .footer {
     margin-top: 40px;
     padding-top: 20px;
     border-top: 1px solid var(--border);
-    color: #a1adbb;
+    color: var(--gray);
     font-size: 10px;
     text-align: center;
 }
 
-/* MOBILE */
+/* CRÉDITO DO DESENVOLVEDOR */
+
+.creator-credit {
+    margin-top: 40px;
+    padding: 35px 15px 10px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.creator-credit img {
+    width: 350px;
+    height: 350px;
+    max-width: 85vw;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 7px solid var(--border);
+    box-shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+
+.creator-credit p {
+    color: var(--gray);
+    font-size: 19px;
+    font-weight: 700;
+}
 
 .mobile-toggle {
     display: none;
@@ -503,13 +545,17 @@ button, a {
 
     .topbar {
         height: 70px;
-        padding: 0 18px;
-        gap: 12px;
+        padding: 0 12px;
+        gap: 8px;
     }
 
     .topbar-title {
         margin-right: auto;
-        font-size: 14px;
+        font-size: 13px;
+    }
+
+    .topbar-right {
+        gap: 6px;
     }
 
     .team-badge {
@@ -517,7 +563,8 @@ button, a {
         padding: 8px;
     }
 
-    .logout {
+    .logout,
+    .theme-toggle {
         font-size: 10px;
         padding: 8px;
     }
@@ -567,6 +614,15 @@ button, a {
 
     .categories {
         grid-template-columns: 1fr;
+    }
+
+    .creator-credit img {
+        width: 280px;
+        height: 280px;
+    }
+
+    .creator-credit p {
+        font-size: 17px;
     }
 }
 </style>
@@ -636,6 +692,10 @@ button, a {
         <div class="topbar-right">
             <div class="team-badge" id="teamBadge">EQUIPE</div>
 
+            <button class="theme-toggle" id="themeToggle" type="button">
+                <i class="bi bi-moon"></i> Tema escuro
+            </button>
+
             <button class="logout" id="logoutButton">
                 <i class="bi bi-box-arrow-right"></i> Sair
             </button>
@@ -677,7 +737,7 @@ button, a {
                     <i class="bi bi-people-fill"></i>
                 </div>
                 <div>
-                    <strong>32</strong>
+                    <strong>33</strong>
                     <span>Alunos cadastrados</span>
                 </div>
             </div>
@@ -749,6 +809,13 @@ button, a {
             © 2026 • 2B — A TURMA • Desenvolvido para celebrar nossa sala.
         </footer>
 
+        <!-- FOTO DO CRIADOR SOMENTE NO INICIO -->
+
+        <div class="creator-credit">
+            <img src="FOTO1.jpg" alt="Foto de Endrio Cardozzo">
+            <p>Site criado por Endrio Cardozzo</p>
+        </div>
+
     </div>
 
 </main>
@@ -790,6 +857,28 @@ overlay.addEventListener("click", () => {
     sidebar.classList.remove("open");
     overlay.classList.remove("show");
 });
+
+const themeToggle = document.getElementById("themeToggle");
+
+function atualizarBotaoTema() {
+    const escuro = document.documentElement.dataset.theme === "dark";
+
+    themeToggle.innerHTML = escuro
+        ? '<i class="bi bi-sun"></i> Tema claro'
+        : '<i class="bi bi-moon"></i> Tema escuro';
+}
+
+themeToggle.addEventListener("click", () => {
+    const temaAtual = document.documentElement.dataset.theme;
+    const novoTema = temaAtual === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = novoTema;
+    localStorage.setItem("tema2B", novoTema);
+
+    atualizarBotaoTema();
+});
+
+atualizarBotaoTema();
 
 document.getElementById("logoutButton").addEventListener("click", () => {
     sessionStorage.removeItem("aluno2B");
