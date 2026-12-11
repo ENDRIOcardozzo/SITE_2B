@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#f5f7fb">
 <title>Alunos | 2B — A Turma</title>
 
+<script>
+(() => {
+    document.documentElement.dataset.theme = localStorage.getItem("tema2B") || "light";
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,669 +20,180 @@
 
 <style>
 :root {
-    --navy: #183653;
-    --blue: #315f91;
-    --blue-light: #edf4fc;
-    --background: #f5f7fb;
-    --white: #ffffff;
-    --text: #243449;
-    --gray: #8290a3;
-    --border: #e5eaf1;
-    --shadow: 0 10px 35px rgba(30,55,85,.06);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--background);
-    font-family: 'DM Sans', sans-serif;
-    color: var(--text);
-}
-
-a {
-    text-decoration: none;
-}
-
-.layout {
-    display: flex;
-    min-height: 100vh;
-}
-
-.sidebar {
-    width: 255px;
-    background: white;
-    border-right: 1px solid var(--border);
-    padding: 28px 18px;
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    height: 100vh;
-    z-index: 100;
-    transition: .3s;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 0 10px;
-    margin-bottom: 45px;
-}
-
-.logo-icon {
-    width: 43px;
-    height: 43px;
-    background: var(--navy);
-    color: white;
-    border-radius: 13px;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    font-size: 19px;
-}
-
-.logo-text {
-    font-family: 'Manrope', sans-serif;
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--navy);
-}
-
-.logo-text small {
-    display: block;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 9px;
-    color: var(--gray);
-    letter-spacing: 1.5px;
-    margin-top: 2px;
-}
-
-.menu-label {
-    font-size: 10px;
-    font-weight: 800;
-    color: #a1adbb;
-    letter-spacing: 1.5px;
-    padding: 0 12px;
-    margin-bottom: 13px;
-}
-
-.nav-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.nav-link {
-    text-decoration: none;
-    color: #718096;
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 14px;
-    border-radius: 10px;
-    transition: .2s;
-}
-
-.nav-link i {
-    font-size: 18px;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    background: var(--blue-light);
-    color: var(--blue);
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-    padding: 15px 10px 0;
-    border-top: 1px solid var(--border);
-}
-
-.profile-mini {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
-.profile-avatar {
-    width: 39px;
-    height: 39px;
-    border-radius: 50%;
-    background: var(--blue-light);
-    display: grid;
-    place-items: center;
-    color: var(--blue);
-    font-weight: 800;
-}
-
-.profile-info strong {
-    display: block;
-    font-size: 11px;
-}
-
-.profile-info span {
-    color: var(--gray);
-    font-size: 10px;
-}
-
-.main {
-    flex: 1;
-    margin-left: 255px;
-    min-width: 0;
-}
-
-.topbar {
-    height: 82px;
-    padding: 0 45px;
-    background: white;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.topbar-title {
-    font-family: 'Manrope', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--navy);
-}
-
-.topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.team-badge {
-    background: var(--blue-light);
-    color: var(--blue);
-    padding: 9px 14px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.logout {
-    background: white;
-    border: 1px solid var(--border);
-    color: #718096;
-    border-radius: 8px;
-    padding: 9px 13px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.content {
-    max-width: 1450px;
-    margin: auto;
-    padding: 38px 45px 60px;
-}
-
-.page-label {
-    color: var(--blue);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-    margin-bottom: 10px;
-}
-
-.page-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 20px;
-    margin-bottom: 28px;
-}
-
-.page-heading h1 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 29px;
-    color: var(--navy);
-    margin-bottom: 8px;
-}
-
-.page-heading p {
-    color: var(--gray);
-    font-size: 13px;
-}
-
-.counter {
-    background: white;
-    border: 1px solid var(--border);
-    padding: 12px 17px;
-    border-radius: 10px;
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-.filters {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 27px;
-}
-
-.search-box {
-    flex: 1;
-    position: relative;
-}
-
-.search-box i {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #93a1b1;
-}
-
-.search-box input,
-.filters select {
-    height: 48px;
-    width: 100%;
-    border: 1px solid var(--border);
-    background: white;
-    border-radius: 10px;
-    outline: none;
-    font-family: inherit;
-    font-size: 12px;
-    color: var(--text);
-}
-
-.search-box input {
-    padding: 0 15px 0 43px;
-}
-
-.filters select {
-    max-width: 180px;
-    padding: 0 12px;
-    cursor: pointer;
-}
-
-.search-box input:focus,
-.filters select:focus {
-    border-color: var(--blue);
-}
-
-.students-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.student-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    overflow: hidden;
-    transition: .25s;
-    box-shadow: var(--shadow);
-}
-
-.student-card:hover {
-    transform: translateY(-5px);
-    border-color: #cbd9e9;
-    box-shadow: 0 15px 35px rgba(30,55,85,.10);
-}
-
-.student-photo {
-    height: 175px;
-    background: linear-gradient(145deg, #eaf1f9, #f5f8fc);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.student-photo i {
-    font-size: 55px;
-    color: #b7c6d8;
-}
-
-.student-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.photo-label {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    background: rgba(255,255,255,.92);
-    color: #718096;
-    font-size: 9px;
-    padding: 6px 9px;
-    border-radius: 6px;
-}
-
-.student-info {
-    padding: 17px;
-}
-
-.student-number {
-    font-size: 9px;
-    color: var(--blue);
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
-}
-
-.student-info h3 {
-    font-family: 'Manrope', sans-serif;
-    font-size: 13px;
-    color: var(--navy);
-    line-height: 1.5;
-    min-height: 40px;
-    margin-bottom: 13px;
-}
-
-.student-details {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 15px;
-}
-
-.detail {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--gray);
-    font-size: 10px;
-}
-
-.detail i {
-    font-size: 13px;
-    color: var(--blue);
-}
-
-.team-detail {
-    color: var(--blue);
-    font-weight: 700;
-}
-
-.instagram-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    height: 38px;
-    width: 100%;
-    border: 1px solid #ead9e8;
-    background: #fff9ff;
-    color: #a34d91;
-    border-radius: 8px;
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.instagram-button:hover {
-    background: #f8eaf6;
-}
-
-.instagram-button:disabled {
-    color: #a1adbb;
-    border-color: var(--border);
-    background: #f8fafc;
-    cursor: not-allowed;
-}
-
-.empty-state {
-    display: none;
-    grid-column: 1/-1;
-    background: white;
-    border: 1px solid var(--border);
-    padding: 45px 20px;
-    text-align: center;
-    border-radius: 14px;
-    color: var(--gray);
-}
-
-.empty-state i {
-    font-size: 35px;
-    display: block;
-    margin-bottom: 12px;
-}
-
-.empty-state strong {
-    color: var(--navy);
-    display: block;
-    margin-bottom: 6px;
-}
-
-.footer {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    color: #a1adbb;
-    font-size: 10px;
-    text-align: center;
-}
-
-.mobile-toggle {
-    display: none;
-    border: none;
-    background: transparent;
-    font-size: 24px;
-    color: var(--navy);
-    cursor: pointer;
-}
-
-.overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15,30,50,.35);
-    z-index: 90;
-}
-
-@media(max-width: 1200px) {
-    .students-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media(max-width: 950px) {
-    .students-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .content {
-        padding: 30px;
-    }
-
-    .topbar {
-        padding: 0 30px;
-    }
-}
-
-@media(max-width: 700px) {
-    .sidebar {
-        transform: translateX(-100%);
-    }
-
-    .sidebar.open {
-        transform: translateX(0);
-    }
-
-    .overlay.show {
-        display: block;
-    }
-
-    .main {
-        margin-left: 0;
-    }
-
-    .mobile-toggle {
-        display: block;
-    }
-
-    .topbar {
-        height: 70px;
-        padding: 0 18px;
-        gap: 12px;
-    }
-
-    .topbar-title {
-        margin-right: auto;
-        font-size: 14px;
-    }
-
-    .content {
-        padding: 27px 18px 40px;
-    }
-
-    .page-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .page-heading h1 {
-        font-size: 24px;
-    }
-
-    .filters {
-        flex-direction: column;
-    }
-
-    .filters select {
-        max-width: 100%;
-    }
-
-    .students-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 11px;
-    }
-
-    .student-photo {
-        height: 135px;
-    }
-
-    .student-info {
-        padding: 12px;
-    }
-
-    .student-info h3 {
-        font-size: 11px;
-        overflow-wrap: anywhere;
-    }
-
-    .student-details {
-        gap: 7px;
-    }
-
-    .detail {
-        font-size: 9px;
-    }
-}
-
-@media(max-width: 370px) {
-    .students-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .student-photo {
-        height: 190px;
-    }
-}
+    --navy:#183653;
+    --blue:#315f91;
+    --blue-light:#edf4fc;
+    --background:#f5f7fb;
+    --surface:#ffffff;
+    --text:#243449;
+    --gray:#8290a3;
+    --border:#e5eaf1;
+    --shadow:0 10px 35px rgba(30,55,85,.06);
+}
+
+html[data-theme="dark"] {
+    --navy:#e3edf8;
+    --blue:#8db9eb;
+    --blue-light:#243b55;
+    --background:#101b29;
+    --surface:#182638;
+    --text:#e2eaf3;
+    --gray:#9aabc0;
+    --border:#2b3c50;
+    --shadow:0 10px 35px rgba(0,0,0,.16);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--background);font-family:'DM Sans',sans-serif;color:var(--text);transition:background .25s,color .25s}
+a{text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--surface);border-right:1px solid var(--border);padding:28px 18px;display:flex;flex-direction:column;position:fixed;height:100vh;z-index:100;transition:.3s}
+.logo{display:flex;align-items:center;gap:11px;padding:0 10px;margin-bottom:45px}
+.logo-icon{width:43px;height:43px;background:#183653;color:white;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:19px}
+.logo-text{font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;color:var(--navy)}
+.logo-text small{display:block;font-family:'DM Sans',sans-serif;font-size:9px;color:var(--gray);letter-spacing:1.5px;margin-top:2px}
+.menu-label{font-size:10px;font-weight:800;color:var(--gray);letter-spacing:1.5px;padding:0 12px;margin-bottom:13px}
+.nav-menu{display:flex;flex-direction:column;gap:7px}
+.nav-link{color:var(--gray);font-size:13px;font-weight:600;display:flex;align-items:center;gap:13px;padding:13px 14px;border-radius:10px;transition:.2s}
+.nav-link i{font-size:18px}
+.nav-link:hover,.nav-link.active{background:var(--blue-light);color:var(--blue)}
+.sidebar-bottom{margin-top:auto;padding:15px 10px 0;border-top:1px solid var(--border)}
+.profile-mini{display:flex;align-items:center;gap:11px}
+.profile-avatar{width:39px;height:39px;border-radius:50%;background:var(--blue-light);display:grid;place-items:center;color:var(--blue);font-weight:800}
+.profile-info strong{display:block;font-size:11px}
+.profile-info span{color:var(--gray);font-size:10px}
+.main{flex:1;margin-left:255px;min-width:0}
+.topbar{height:82px;padding:0 45px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-family:'Manrope',sans-serif;font-size:16px;font-weight:800;color:var(--navy)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.team-badge{background:var(--blue-light);color:var(--blue);padding:9px 14px;border-radius:8px;font-size:11px;font-weight:700}
+.logout,.theme-toggle{background:transparent;border:1px solid var(--border);color:var(--gray);border-radius:8px;padding:9px 13px;cursor:pointer;font-family:inherit;font-size:12px;transition:.2s}
+.logout:hover{color:#d04d4d;border-color:#d04d4d}
+.theme-toggle:hover{color:var(--blue);border-color:var(--blue)}
+.content{max-width:1450px;margin:auto;padding:38px 45px 60px}
+.page-label{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1.8px;margin-bottom:10px}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:28px}
+.page-heading h1{font-family:'Manrope',sans-serif;font-size:29px;color:var(--navy);margin-bottom:8px}
+.page-heading p{color:var(--gray);font-size:13px}
+.counter{background:var(--surface);border:1px solid var(--border);padding:12px 17px;border-radius:10px;color:var(--blue);font-size:12px;font-weight:700;white-space:nowrap}
+.filters{display:flex;gap:12px;margin-bottom:27px}
+.search-box{flex:1;position:relative}
+.search-box i{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gray)}
+.search-box input,.filters select{height:48px;width:100%;border:1px solid var(--border);background:var(--surface);border-radius:10px;outline:none;font-family:inherit;font-size:12px;color:var(--text)}
+.search-box input{padding:0 15px 0 43px}
+.search-box input::placeholder{color:var(--gray)}
+.filters select{max-width:180px;padding:0 12px;cursor:pointer}
+.search-box input:focus,.filters select:focus{border-color:var(--blue)}
+.students-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.student-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;overflow:hidden;transition:.25s;box-shadow:var(--shadow)}
+.student-card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 15px 35px rgba(30,55,85,.10)}
+.student-photo{height:175px;background:linear-gradient(145deg,var(--blue-light),var(--background));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.student-photo>i{font-size:55px;color:var(--gray)}
+.student-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-label{position:absolute;bottom:10px;left:10px;background:rgba(255,255,255,.92);color:#718096;font-size:9px;padding:6px 9px;border-radius:6px}
+.student-info{padding:17px}
+.student-number{font-size:9px;color:var(--blue);font-weight:800;letter-spacing:1px;margin-bottom:7px}
+.student-info h3{font-family:'Manrope',sans-serif;font-size:13px;color:var(--navy);line-height:1.5;min-height:40px;margin-bottom:13px}
+.student-details{display:flex;flex-direction:column;gap:9px;margin-bottom:15px}
+.detail{display:flex;align-items:center;gap:8px;color:var(--gray);font-size:10px}
+.detail i{font-size:13px;color:var(--blue)}
+.team-detail{color:var(--blue);font-weight:700}
+.instagram-button{display:flex;justify-content:center;align-items:center;gap:8px;height:38px;width:100%;border:1px solid #ead9e8;background:#fff9ff;color:#a34d91;border-radius:8px;font-size:10px;font-weight:700;cursor:pointer;transition:.2s}
+.instagram-button:hover{background:#f8eaf6}
+.instagram-button.sem-instagram{color:var(--gray);border-color:var(--border);background:var(--background);cursor:default}
+.photo-actions{display:flex;gap:7px;margin-top:9px}
+.photo-button{flex:1;display:flex;justify-content:center;align-items:center;gap:6px;min-height:36px;border:1px solid var(--border);background:var(--background);color:var(--blue);border-radius:8px;font-family:inherit;font-size:10px;font-weight:700;cursor:pointer;transition:.2s}
+.photo-button:hover{background:var(--blue-light);border-color:var(--blue)}
+.photo-button.remove{color:#d66b6b}
+.photo-button.remove:hover{background:#fff0f0;border-color:#f0cccc}
+.photo-input{display:none}
+.photo-help{font-size:9px;color:var(--gray);text-align:center;margin-top:7px;line-height:1.5}
+.empty-state{display:none;grid-column:1/-1;background:var(--surface);border:1px solid var(--border);padding:45px 20px;text-align:center;border-radius:14px;color:var(--gray)}
+.empty-state i{font-size:35px;display:block;margin-bottom:12px}
+.empty-state strong{color:var(--navy);display:block;margin-bottom:6px}
+.footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--border);color:var(--gray);font-size:10px;text-align:center}
+.mobile-toggle{display:none;border:none;background:transparent;font-size:24px;color:var(--navy);cursor:pointer}
+.overlay{display:none;position:fixed;inset:0;background:rgba(15,30,50,.35);z-index:90}
+
+@media(max-width:1200px){.students-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:950px){.students-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:30px}.topbar{padding:0 30px}}
+@media(max-width:700px){
+.sidebar{transform:translateX(-100%)}
+.sidebar.open{transform:translateX(0)}
+.overlay.show{display:block}
+.main{margin-left:0}
+.mobile-toggle{display:block}
+.topbar{height:70px;padding:0 12px;gap:8px}
+.topbar-title{margin-right:auto;font-size:13px}
+.topbar-right{gap:6px}
+.team-badge{font-size:9px;padding:8px}
+.logout,.theme-toggle{font-size:10px;padding:8px}
+.content{padding:27px 18px 40px}
+.page-heading{align-items:flex-start;flex-direction:column}
+.page-heading h1{font-size:24px}
+.filters{flex-direction:column}
+.filters select{max-width:100%}
+.students-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.student-photo{height:135px}
+.student-info{padding:12px}
+.student-info h3{font-size:11px;overflow-wrap:anywhere}
+.student-details{gap:7px}
+.detail{font-size:9px}
+.photo-button{font-size:9px}
+}
+@media(max-width:370px){.students-grid{grid-template-columns:1fr}.student-photo{height:190px}}
 </style>
 </head>
-
 <body>
 
 <div class="overlay" id="overlay"></div>
-
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-
     <div class="logo">
         <div class="logo-icon">2B</div>
-        <div class="logo-text">
-            A TURMA
-            <small>COMUNIDADE ESCOLAR</small>
-        </div>
+        <div class="logo-text">A TURMA<small>COMUNIDADE ESCOLAR</small></div>
     </div>
 
     <div class="menu-label">MENU PRINCIPAL</div>
-
     <nav class="nav-menu">
-        <a href="inicio.html" class="nav-link">
-            <i class="bi bi-grid"></i> Início
-        </a>
-
-        <a href="alunos.html" class="nav-link active">
-            <i class="bi bi-people"></i> Nossos alunos
-        </a>
-
-        <a href="categorias.html" class="nav-link">
-            <i class="bi bi-award"></i> Categorias
-        </a>
-
-        <a href="galeria.html" class="nav-link">
-            <i class="bi bi-images"></i> Galeria
-        </a>
-
-        <a href="sobre.html" class="nav-link">
-            <i class="bi bi-info-circle"></i> Sobre a turma
-        </a>
+        <a href="inicio.html" class="nav-link"><i class="bi bi-grid"></i> Início</a>
+        <a href="alunos.html" class="nav-link active"><i class="bi bi-people"></i> Nossos alunos</a>
+        <a href="categorias.html" class="nav-link"><i class="bi bi-award"></i> Categorias</a>
+        <a href="galeria.html" class="nav-link"><i class="bi bi-images"></i> Galeria</a>
+        <a href="sobre.html" class="nav-link"><i class="bi bi-info-circle"></i> Sobre a turma</a>
     </nav>
 
     <div class="sidebar-bottom">
         <div class="profile-mini">
             <div class="profile-avatar" id="avatar">2B</div>
             <div class="profile-info">
-                <strong id="sidebarName">Aluno</strong>
-                <span id="sidebarTeam">Equipe</span>
+                <strong id="sidebarName">Visitante</strong>
+                <span id="sidebarTeam">Sem equipe</span>
             </div>
         </div>
     </div>
-
 </aside>
 
 <main class="main">
-
 <header class="topbar">
-    <button class="mobile-toggle" id="mobileToggle">
-        <i class="bi bi-list"></i>
-    </button>
-
+    <button class="mobile-toggle" id="mobileToggle"><i class="bi bi-list"></i></button>
     <div class="topbar-title">Nossos alunos</div>
-
     <div class="topbar-right">
-        <div class="team-badge" id="teamBadge">EQUIPE</div>
-
-        <button class="logout" id="logoutButton">
-            <i class="bi bi-box-arrow-right"></i> Sair
-        </button>
+        <div class="team-badge" id="teamBadge">SEM EQUIPE</div>
+        <button class="theme-toggle" id="themeToggle" type="button"><i class="bi bi-moon"></i> Tema escuro</button>
+        <button class="logout" id="logoutButton"><i class="bi bi-box-arrow-right"></i> Sair</button>
     </div>
 </header>
 
 <div class="content">
-
     <div class="page-heading">
         <div>
             <div class="page-label">CONHEÇA QUEM FAZ PARTE</div>
             <h1>Quem é quem na 2B?</h1>
             <p>Conheça os alunos, suas personalidades e seus perfis.</p>
         </div>
-
-        <div class="counter" id="studentCounter">
-            33 alunos cadastrados
-        </div>
+        <div class="counter" id="studentCounter">33 alunos cadastrados</div>
     </div>
 
     <div class="filters">
@@ -684,7 +201,6 @@ a {
             <i class="bi bi-search"></i>
             <input type="text" id="searchStudent" placeholder="Pesquisar aluno pelo nome...">
         </div>
-
         <select id="teamFilter">
             <option value="">Todas as equipes</option>
             <option value="Equipe 1">Equipe 1</option>
@@ -704,144 +220,185 @@ a {
         <span>Tente pesquisar por outro nome.</span>
     </div>
 
-    <footer class="footer">
-        © 2026 • 2B — A TURMA • Nossa sala, nossa história.
-    </footer>
-
+    <footer class="footer">© 2026 • 2B — A TURMA • Nossa sala, nossa história.</footer>
 </div>
-
 </main>
 </div>
 
 <script>
-const alunoLogado = sessionStorage.getItem("aluno2B");
-const equipeLogada = sessionStorage.getItem("equipe2B");
-
-if (!alunoLogado || !equipeLogada) {
-    window.location.href = "index.html";
-}
+const alunoLogado = localStorage.getItem("aluno2B") || sessionStorage.getItem("aluno2B") || "Visitante";
+const equipeLogada = localStorage.getItem("equipe2B") || sessionStorage.getItem("equipe2B") || "Sem equipe";
 
 const equipes = {
-    "Gabriel Pacheco Borges": "Equipe 1",
-    "Daniel Nunes": "Equipe 1",
-    "Guilherme Timoteo da Silva": "Equipe 1",
-    "Davi Robes": "Equipe 1",
-
-    "Isabella Wojakevicz": "Equipe 2",
-    "Paula Pereira Corá": "Equipe 2",
-    "Gustavo Mayer Bach": "Equipe 2",
-    "Caio Matos": "Equipe 2",
-    "Ester Gabriela da Silva": "Equipe 2",
-
-    "Vitor Loffler": "Equipe 3",
-    "Arthur Antonio Perussolo dos Santos": "Equipe 3",
-    "Lucas Mello": "Equipe 3",
-    "Heloise Andrade": "Equipe 3",
-    "Gabriely Garvao": "Equipe 3",
-    "Lucas Gabriel": "Equipe 3",
-
-    "Mirella Grubel": "Equipe 4",
-    "Alexandre Rolim": "Equipe 4",
-    "Enzo Maurício": "Equipe 4",
-    "Luisa Carlotto": "Equipe 4",
-    "Endrio Vinicius Cardoso": "Equipe 4",
-    "Ticiane Cheva": "Equipe 4",
-
-    "Beatriz Suntak Ferreira": "Equipe 5",
-    "Kaio Mocellin": "Equipe 5",
-    "Felipe Ceciliano": "Equipe 5",
-    "Luiz Felipe Zampier": "Equipe 5",
-    "Fabio Fecher dos Martires": "Equipe 5",
-    "Julia Bonato": "Equipe 5",
-
-    "Leonardo Paizani": "Equipe 6",
-    "Leticia Kuchaki": "Equipe 6",
-    "Giulia Portella Veiga": "Equipe 6",
-    "Mateus Perin": "Equipe 6",
-    "Iara Maria Garrett Bernardes": "Equipe 6",
-    "Nikolas de Paula": "Equipe 6"
+"Gabriel Pacheco Borges":"Equipe 1",
+"Daniel Nunes":"Equipe 1",
+"Guilherme Timoteo da Silva":"Equipe 1",
+"Davi Robes":"Equipe 1",
+"Isabella Wojakevicz":"Equipe 2",
+"Paula Pereira Corá":"Equipe 2",
+"Gustavo Mayer Bach":"Equipe 2",
+"Caio Matos":"Equipe 2",
+"Ester Gabriela da Silva":"Equipe 2",
+"Vitor Loffler":"Equipe 3",
+"Arthur Antonio Perussolo dos Santos":"Equipe 3",
+"Lucas Mello":"Equipe 3",
+"Heloise Andrade":"Equipe 3",
+"Gabriely Garvao":"Equipe 3",
+"Lucas Gabriel":"Equipe 3",
+"Mirella Grubel":"Equipe 4",
+"Alexandre Rolim":"Equipe 4",
+"Enzo Maurício":"Equipe 4",
+"Luisa Carlotto":"Equipe 4",
+"Endrio Vinicius Cardoso":"Equipe 4",
+"Ticiane Cheva":"Equipe 4",
+"Beatriz Suntak Ferreira":"Equipe 5",
+"Kaio Mocellin":"Equipe 5",
+"Felipe Ceciliano":"Equipe 5",
+"Luiz Felipe Zampier":"Equipe 5",
+"Fabio Fecher dos Martires":"Equipe 5",
+"Julia Bonato":"Equipe 5",
+"Leonardo Paizani":"Equipe 6",
+"Leticia Kuchaki":"Equipe 6",
+"Giulia Portella Veiga":"Equipe 6",
+"Mateus Perin":"Equipe 6",
+"Iara Maria Garrett Bernardes":"Equipe 6",
+"Nikolas de Paula":"Equipe 6"
 };
 
-const alunos = [
-    "Alexandre Rolim",
-    "Gabriel Pacheco Borges",
-    "Luisa Carlotto",
-    "Mirella Grubel",
-    "Heloise Andrade",
-    "Arthur Antonio Perussolo dos Santos",
-    "Julia Bonato",
-    "Felipe Ceciliano",
-    "Ticiane Cheva",
-    "Fabio Fecher dos Martires",
-    "Lucas Gabriel",
-    "Ester Gabriela da Silva",
-    "Iara Maria Garrett Bernardes",
-    "Gabriely Garvao",
-    "Leticia Kuchaki",
-    "Vitor Loffler",
-    "Caio Matos",
-    "Enzo Maurício",
-    "Gustavo Mayer Bach",
-    "Lucas Mello",
-    "Kaio Mocellin",
-    "Daniel Nunes",
-    "Leonardo Paizani",
-    "Paula Pereira Corá",
-    "Mateus Perin",
-    "Giulia Portella Veiga",
-    "Davi Robes",
-    "Beatriz Suntak Ferreira",
-    "Guilherme Timoteo da Silva",
-    "Nikolas de Paula",
-    "Isabella Wojakevicz",
-    "Luiz Felipe Zampier",
-    "Endrio Vinicius Cardoso"
-];
+const alunos = Object.keys(equipes);
 
 const instagramPorAluno = {
-    "Heloise Andrade": "https://www.instagram.com/helo_andrade.0",
-    "Nikolas de Paula": "https://www.instagram.com/nicolaspaularamos",
-    "Luiz Felipe Zampier": "https://www.instagram.com/zampier__09",
-    "Felipe Ceciliano": "https://www.instagram.com/cecilianof_",
-    "Giulia Portella Veiga": "https://www.instagram.com/giu.port",
-    "Julia Bonato": "https://www.instagram.com/juh.bonato",
-    "Daniel Nunes": "https://www.instagram.com/nunesz05",
-    "Caio Matos": "https://www.instagram.com/coutinho_crm",
-    "Enzo Maurício": "https://www.instagram.com/enzo__xvz",
-    "Ester Gabriela da Silva": "https://www.instagram.com/esteergabi",
-    "Mirella Grubel": "https://www.instagram.com/grubel_mirella",
-    "Isabella Wojakevicz": "https://www.instagram.com/isa.wojakevicz",
-    "Leonardo Paizani": "https://www.instagram.com/paizani07",
-    "Mateus Perin": "https://www.instagram.com/mateusperin._",
-    "Fabio Fecher dos Martires": "https://www.instagram.com/icefaloff",
-    "Leticia Kuchaki": "https://www.instagram.com/leticia.kuchakii",
-    "Luisa Carlotto": "https://www.instagram.com/carlotto.luisa",
-    "Lucas Mello": "https://www.instagram.com/lcszxm_",
-    "Guilherme Timoteo da Silva": "https://www.instagram.com/g_timotim",
-
-    "Ticiane Cheva": "https://www.instagram.com/ticixzkk/",
-    "Endrio Vinicius Cardoso": "",
-    "Gabriel Pacheco Borges": "",
-    "Alexandre Rolim": "",
-    "Davi Robes": "",
-    "Paula Pereira Corá": "",
-    "Gustavo Mayer Bach": "",
-    "Vitor Loffler": "",
-    "Arthur Antonio Perussolo dos Santos": "",
-    "Lucas Gabriel": "",
-    "Gabriely Garvao": "",
-    "Kaio Mocellin": "",
-    "Beatriz Suntak Ferreira": "",
-    "Iara Maria Garrett Bernardes": ""
+"Heloise Andrade":"https://www.instagram.com/helo_andrade.0",
+"Nikolas de Paula":"https://www.instagram.com/nicolaspaularamos",
+"Luiz Felipe Zampier":"https://www.instagram.com/zampier__09",
+"Felipe Ceciliano":"https://www.instagram.com/cecilianof_",
+"Giulia Portella Veiga":"https://www.instagram.com/giu.port",
+"Julia Bonato":"https://www.instagram.com/juh.bonato",
+"Daniel Nunes":"https://www.instagram.com/nunesz05",
+"Caio Matos":"https://www.instagram.com/coutinho_crm",
+"Enzo Maurício":"https://www.instagram.com/enzo__xvz",
+"Ester Gabriela da Silva":"https://www.instagram.com/esteergabi",
+"Mirella Grubel":"https://www.instagram.com/grubel_mirella",
+"Isabella Wojakevicz":"https://www.instagram.com/isa.wojakevicz",
+"Leonardo Paizani":"https://www.instagram.com/paizani07",
+"Mateus Perin":"https://www.instagram.com/mateusperim._",
+"Fabio Fecher dos Martires":"https://www.instagram.com/icefaloff",
+"Leticia Kuchaki":"https://www.instagram.com/leticia.kuchakii",
+"Luisa Carlotto":"https://www.instagram.com/carlotto.luisa",
+"Lucas Mello":"https://www.instagram.com/lcszxm_",
+"Guilherme Timoteo da Silva":"https://www.instagram.com/g_timotim",
+"Arthur Antonio Perussolo dos Santos":"https://www.instagram.com/arthur_perussolo",
+"Lucas Gabriel":"https://www.instagram.com/lu.wessner",
+"Iara Maria Garrett Bernardes":"https://www.instagram.com/iara.mariagarrett",
+"Vitor Loffler":"https://www.instagram.com/vitorloffler",
+"Gustavo Mayer Bach":"https://www.instagram.com/cinha1982",
+"Kaio Mocellin":"https://www.instagram.com/wsx.kaio",
+"Paula Pereira Corá":"https://www.instagram.com/paulaacora",
+"Davi Robes":"https://www.instagram.com/davi_robes",
+"Gabriely Garvao":"https://www.instagram.com/biavpg",
+"Ticiane Cheva":"https://www.instagram.com/ticixzkk/"
 };
+
+const fotosPorAluno = {
+"Julia Bonato":"FOTO 1.jpg",
+"Giulia Portella Veiga":"FOTO 2.jpg",
+"Gabriel Pacheco Borges":"FOTO 3.jpg",
+"Paula Pereira Corá":"FOTO 4.jpg",
+"Isabella Wojakevicz":"FOTO 5.jpg",
+"Guilherme Timoteo da Silva":"FOTO 6.jpg",
+"Leticia Kuchaki":"FOTO 7.jpg"
+};
+
+const STORAGE_PREFIX = "fotoPerfil2B_";
+const INSTAGRAM_PREFIX = "instagram2B_";
+const MAX_FOTO_MB = 3;
+
+function normalizar(texto){
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+}
+
+function obterFotoSalva(nome){
+    try {
+        return localStorage.getItem(STORAGE_PREFIX + nome);
+    } catch(error) {
+        return null;
+    }
+}
+
+function salvarFoto(nome, arquivo, callback){
+    if(!arquivo || !arquivo.type.startsWith("image/")){
+        alert("Selecione um arquivo de imagem válido.");
+        return;
+    }
+
+    if(arquivo.size > MAX_FOTO_MB * 1024 * 1024){
+        alert("A imagem deve ter no máximo 3 MB.");
+        return;
+    }
+
+    const leitor = new FileReader();
+
+    leitor.onload = function(event){
+        const imagem = new Image();
+
+        imagem.onload = function(){
+            const canvas = document.createElement("canvas");
+            const limite = 900;
+            const proporcao = Math.min(1, limite / Math.max(imagem.width, imagem.height));
+
+            canvas.width = Math.round(imagem.width * proporcao);
+            canvas.height = Math.round(imagem.height * proporcao);
+
+            const contexto = canvas.getContext("2d");
+            contexto.drawImage(imagem, 0, 0, canvas.width, canvas.height);
+
+            const fotoComprimida = canvas.toDataURL("image/jpeg", 0.78);
+
+            try {
+                localStorage.setItem(STORAGE_PREFIX + nome, fotoComprimida);
+                callback(fotoComprimida);
+            } catch(error) {
+                alert("Não foi possível salvar a foto. O armazenamento do navegador pode estar cheio.");
+            }
+        };
+
+        imagem.onerror = function(){
+            alert("Não foi possível abrir essa imagem. Tente outra.");
+        };
+
+        imagem.src = event.target.result;
+    };
+
+    leitor.onerror = function(){
+        alert("Erro ao carregar a imagem.");
+    };
+
+    leitor.readAsDataURL(arquivo);
+}
+
+function removerFoto(nome){
+    try {
+        localStorage.removeItem(STORAGE_PREFIX + nome);
+    } catch(error) {
+        alert("Não foi possível remover a foto.");
+    }
+}
+
+/* SALVAR OS LINKS INICIAIS DO INSTAGRAM SEM SOBRESCREVER ALTERAÇÕES */
+
+alunos.forEach(nome => {
+    const chave = INSTAGRAM_PREFIX + nome;
+
+    if(localStorage.getItem(chave) === null && instagramPorAluno[nome]){
+        localStorage.setItem(chave, instagramPorAluno[nome]);
+    }
+});
 
 const dadosAlunos = alunos.map(nome => ({
     nome,
-    idade: "",
-    genero: "",
-    foto: "",
-    instagram: instagramPorAluno[nome] || "",
-    equipe: equipes[nome] || "Equipe não definida"
+    foto:fotosPorAluno[nome] || "",
+    instagram:localStorage.getItem(INSTAGRAM_PREFIX + nome) || "",
+    equipe:equipes[nome] || "Equipe não definida"
 }));
 
 const grid = document.getElementById("studentsGrid");
@@ -850,52 +407,46 @@ const teamFilter = document.getElementById("teamFilter");
 const counter = document.getElementById("studentCounter");
 const emptyState = document.getElementById("emptyState");
 
-function normalizar(texto) {
-    return texto
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase();
-}
-
-function renderizarAlunos() {
+function renderizarAlunos(){
     const busca = normalizar(searchInput.value.trim());
-    const equipe = teamFilter.value;
+    const equipeSelecionada = teamFilter.value;
 
-    const filtrados = dadosAlunos.filter(aluno => {
-        const correspondeNome = normalizar(aluno.nome).includes(busca);
-        const correspondeEquipe = !equipe || aluno.equipe === equipe;
-
-        return correspondeNome && correspondeEquipe;
-    });
+    const filtrados = dadosAlunos.filter(aluno =>
+        normalizar(aluno.nome).includes(busca) &&
+        (!equipeSelecionada || aluno.equipe === equipeSelecionada)
+    );
 
     grid.innerHTML = "";
-
     counter.textContent = `${filtrados.length} de ${dadosAlunos.length} alunos`;
     emptyState.style.display = filtrados.length ? "none" : "block";
 
-    filtrados.forEach(aluno => {
-        const numero = dadosAlunos.indexOf(aluno) + 1;
-
+    filtrados.forEach(aluno=>{
+        const numero = dadosAlunos.indexOf(aluno)+1;
         const card = document.createElement("article");
         card.className = "student-card";
 
         const foto = document.createElement("div");
         foto.className = "student-photo";
 
-        if (aluno.foto) {
-            const imagem = document.createElement("img");
-            imagem.src = aluno.foto;
-            imagem.alt = `Foto de ${aluno.nome}`;
-            foto.appendChild(imagem);
-        } else {
-            const icone = document.createElement("i");
-            icone.className = "bi bi-person-circle";
-            foto.appendChild(icone);
+        const fotoSalva = obterFotoSalva(aluno.nome);
+        const fotoFinal = fotoSalva || aluno.foto;
 
+        function mostrarPlaceholder(){
+            foto.innerHTML = '<i class="bi bi-person-circle"></i>';
             const etiqueta = document.createElement("span");
             etiqueta.className = "photo-label";
-            etiqueta.textContent = `FOTO ${numero}`;
+            etiqueta.textContent = "Adicione sua foto";
             foto.appendChild(etiqueta);
+        }
+
+        if(fotoFinal){
+            const imagem = document.createElement("img");
+            imagem.src = fotoFinal;
+            imagem.alt = `Foto de ${aluno.nome}`;
+            imagem.onerror = mostrarPlaceholder;
+            foto.appendChild(imagem);
+        }else{
+            mostrarPlaceholder();
         }
 
         const info = document.createElement("div");
@@ -903,7 +454,7 @@ function renderizarAlunos() {
 
         const numeroAluno = document.createElement("div");
         numeroAluno.className = "student-number";
-        numeroAluno.textContent = `ALUNO Nº ${String(numero).padStart(2, "0")}`;
+        numeroAluno.textContent = `ALUNO Nº ${String(numero).padStart(2,"0")}`;
 
         const nome = document.createElement("h3");
         nome.textContent = aluno.nome;
@@ -911,85 +462,195 @@ function renderizarAlunos() {
         const detalhes = document.createElement("div");
         detalhes.className = "student-details";
 
-        const idade = document.createElement("div");
-        idade.className = "detail";
-        idade.innerHTML = '<i class="bi bi-calendar3"></i>';
-        idade.appendChild(document.createTextNode(
-            aluno.idade ? `${aluno.idade} anos` : "Idade não informada"
-        ));
-
-        const genero = document.createElement("div");
-        genero.className = "detail";
-        genero.innerHTML = '<i class="bi bi-person"></i>';
-        genero.appendChild(document.createTextNode(
-            aluno.genero || "Gênero não informado"
-        ));
-
         const equipe = document.createElement("div");
         equipe.className = "detail team-detail";
         equipe.innerHTML = '<i class="bi bi-people-fill"></i>';
         equipe.appendChild(document.createTextNode(aluno.equipe));
+        detalhes.appendChild(equipe);
 
-        detalhes.append(idade, genero, equipe);
+        /* FOTOS */
+
+        const acoesFoto = document.createElement("div");
+        acoesFoto.className = "photo-actions";
+
+        const inputFoto = document.createElement("input");
+        inputFoto.type = "file";
+        inputFoto.accept = "image/*";
+        inputFoto.className = "photo-input";
+
+        const botaoFoto = document.createElement("button");
+        botaoFoto.type = "button";
+        botaoFoto.className = "photo-button";
+        botaoFoto.innerHTML = `<i class="bi bi-camera"></i> ${fotoFinal ? "Trocar foto" : "Adicionar foto"}`;
+
+        botaoFoto.addEventListener("click",()=>{
+            inputFoto.click();
+        });
+
+        inputFoto.addEventListener("change",()=>{
+            const arquivo = inputFoto.files[0];
+
+            if(arquivo){
+                salvarFoto(aluno.nome, arquivo, ()=>{
+                    renderizarAlunos();
+                });
+            }
+
+            inputFoto.value = "";
+        });
+
+        acoesFoto.append(botaoFoto,inputFoto);
+
+        if(fotoSalva){
+            const botaoRemover = document.createElement("button");
+            botaoRemover.type = "button";
+            botaoRemover.className = "photo-button remove";
+            botaoRemover.innerHTML = '<i class="bi bi-trash"></i> Remover';
+
+            botaoRemover.addEventListener("click",()=>{
+                if(confirm(`Deseja remover a foto de ${aluno.nome}?`)){
+                    removerFoto(aluno.nome);
+                    renderizarAlunos();
+                }
+            });
+
+            acoesFoto.appendChild(botaoRemover);
+        }
+
+        const ajudaFoto = document.createElement("div");
+        ajudaFoto.className = "photo-help";
+        ajudaFoto.textContent = "Imagem JPG, PNG ou WEBP • Máximo 3 MB";
+
+        /* INSTAGRAM */
 
         const instagram = document.createElement("a");
         instagram.className = "instagram-button";
 
-        if (aluno.instagram) {
-            instagram.innerHTML = '<i class="bi bi-instagram"></i> Instagram';
-            instagram.href = aluno.instagram;
+        function atualizarInstagram(){
+            const link = localStorage.getItem(INSTAGRAM_PREFIX + aluno.nome) || "";
+
+            aluno.instagram = link;
+
+            instagram.innerHTML = link
+                ? '<i class="bi bi-instagram"></i> Instagram'
+                : '<i class="bi bi-instagram"></i> Instagram não cadastrado';
+
+            instagram.href = link || "#";
             instagram.target = "_blank";
             instagram.rel = "noopener noreferrer";
-        } else {
-            instagram.innerHTML = '<i class="bi bi-instagram"></i> Instagram não cadastrado';
-            instagram.setAttribute("aria-disabled", "true");
-            instagram.style.cursor = "default";
+
+            instagram.classList.toggle("sem-instagram", !link);
+
+            if(!link){
+                instagram.onclick = event => event.preventDefault();
+            }else{
+                instagram.onclick = null;
+            }
         }
 
-        info.append(numeroAluno, nome, detalhes, instagram);
-        card.append(foto, info);
+        atualizarInstagram();
+
+        const editarInstagram = document.createElement("button");
+        editarInstagram.type = "button";
+        editarInstagram.className = "photo-button";
+        editarInstagram.style.marginTop = "8px";
+        editarInstagram.innerHTML = '<i class="bi bi-pencil"></i> Editar Instagram';
+
+        editarInstagram.addEventListener("click",()=>{
+            const novoLink = prompt(
+                "Digite o link do Instagram de " + aluno.nome + ":",
+                aluno.instagram
+            );
+
+            if(novoLink === null) return;
+
+            let link = novoLink.trim();
+
+            if(link && !/^https:\/\/(www\.)?instagram\.com\/[a-zA-Z0-9._]+\/?$/i.test(link)){
+                alert("Digite um link válido do Instagram começando com https://www.instagram.com/");
+                return;
+            }
+
+            try{
+                if(link){
+                    localStorage.setItem(INSTAGRAM_PREFIX + aluno.nome, link);
+                }else{
+                    localStorage.removeItem(INSTAGRAM_PREFIX + aluno.nome);
+                }
+
+                atualizarInstagram();
+                alert("Instagram atualizado e salvo!");
+            }catch(error){
+                alert("Não foi possível salvar o link.");
+            }
+        });
+
+        info.append(numeroAluno,nome,detalhes,acoesFoto,ajudaFoto,instagram,editarInstagram);
+        card.append(foto,info);
         grid.appendChild(card);
     });
 }
 
-searchInput.addEventListener("input", renderizarAlunos);
-teamFilter.addEventListener("change", renderizarAlunos);
+searchInput.addEventListener("input",renderizarAlunos);
+teamFilter.addEventListener("change",renderizarAlunos);
 
-if (alunoLogado && equipeLogada) {
-    document.getElementById("sidebarName").textContent = alunoLogado;
-    document.getElementById("sidebarTeam").textContent = equipeLogada;
-    document.getElementById("teamBadge").textContent = equipeLogada.toUpperCase();
+document.getElementById("sidebarName").textContent = alunoLogado;
+document.getElementById("sidebarTeam").textContent = equipeLogada;
+document.getElementById("teamBadge").textContent = equipeLogada.toUpperCase();
 
-    document.getElementById("avatar").textContent = alunoLogado
-        .split(" ")
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(nome => nome[0])
-        .join("")
-        .toUpperCase();
+document.getElementById("avatar").textContent = alunoLogado
+    .split(" ").filter(Boolean).slice(0,2).map(nome=>nome[0]).join("").toUpperCase();
+
+/* TEMA CLARO E ESCURO */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function atualizarBotaoTema(){
+    const escuro = document.documentElement.dataset.theme === "dark";
+
+    themeToggle.innerHTML = escuro
+        ? '<i class="bi bi-sun"></i> Tema claro'
+        : '<i class="bi bi-moon"></i> Tema escuro';
 }
 
-document.getElementById("logoutButton").addEventListener("click", () => {
+themeToggle.addEventListener("click",()=>{
+    const temaAtual = document.documentElement.dataset.theme;
+    const novoTema = temaAtual === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = novoTema;
+    localStorage.setItem("tema2B",novoTema);
+
+    atualizarBotaoTema();
+});
+
+atualizarBotaoTema();
+
+/* SAIR */
+
+document.getElementById("logoutButton").addEventListener("click",()=>{
+    localStorage.removeItem("aluno2B");
+    localStorage.removeItem("equipe2B");
     sessionStorage.removeItem("aluno2B");
     sessionStorage.removeItem("equipe2B");
     window.location.href = "index.html";
 });
 
+/* MENU MOBILE */
+
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("overlay");
 
-document.getElementById("mobileToggle").addEventListener("click", () => {
+document.getElementById("mobileToggle").addEventListener("click",()=>{
     sidebar.classList.toggle("open");
     overlay.classList.toggle("show");
 });
 
-overlay.addEventListener("click", () => {
+overlay.addEventListener("click",()=>{
     sidebar.classList.remove("open");
     overlay.classList.remove("show");
 });
 
 renderizarAlunos();
 </script>
-
 </body>
 </html>
