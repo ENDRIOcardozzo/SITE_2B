@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f9fc">
+<meta name="theme-color" content="#f5f7fb">
 <title>Entrar | 2B — A Turma</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,16 +14,16 @@
 
 <style>
 :root {
-    --navy: #183653;
-    --blue: #315f91;
-    --blue-light: #edf4fc;
+    --blue: #3159d9;
+    --blue-dark: #2445b5;
+    --blue-light: #edf2ff;
     --background: #f5f7fb;
     --white: #ffffff;
-    --text: #243449;
-    --gray: #8290a3;
-    --border: #e5eaf1;
-    --green: #269b78;
-    --shadow: 0 20px 60px rgba(30, 55, 85, .09);
+    --text: #18243a;
+    --gray: #78849a;
+    --border: #e4e9f2;
+    --green: #19a77a;
+    --red: #dc4545;
 }
 
 * {
@@ -34,78 +34,37 @@
 
 body {
     min-height: 100vh;
-    background: var(--background);
     font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #e5ecff 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #e8f5ff 0, transparent 35%),
+        var(--background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
     color: var(--text);
-    display: flex;
-    flex-direction: column;
-}
-
-header {
-    width: 100%;
-    padding: 25px 7%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-family: 'Manrope', sans-serif;
-    font-size: 23px;
-    font-weight: 800;
-    color: var(--navy);
-}
-
-.logo-icon {
-    width: 43px;
-    height: 43px;
-    border-radius: 13px;
-    background: var(--navy);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 21px;
-}
-
-.header-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 700;
-    color: var(--gray);
-}
-
-main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 35px 20px 60px;
 }
 
 .container {
     width: 100%;
-    max-width: 1030px;
-    min-height: 570px;
-    background: var(--white);
-    border-radius: 25px;
-    overflow: visible;
+    max-width: 1050px;
+    min-height: 620px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    box-shadow: var(--shadow);
+    background: var(--white);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(35, 57, 105, .12);
 }
 
 .left-panel {
-    background: linear-gradient(145deg, #183653, #315f91);
-    padding: 55px 45px;
+    background: linear-gradient(145deg, #2445b5, #3159d9 55%, #5277ec);
     color: white;
+    padding: 55px 45px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border-radius: 25px 0 0 25px;
     position: relative;
     overflow: hidden;
 }
@@ -119,17 +78,39 @@ main {
 }
 
 .left-panel::before {
-    width: 380px;
-    height: 380px;
-    right: -160px;
-    top: -100px;
+    width: 400px;
+    height: 400px;
+    right: -180px;
+    top: -120px;
 }
 
 .left-panel::after {
-    width: 280px;
-    height: 280px;
-    right: -100px;
-    top: -50px;
+    width: 300px;
+    height: 300px;
+    left: -150px;
+    bottom: -120px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 13px;
+    font-size: 21px;
 }
 
 .left-content {
@@ -137,88 +118,114 @@ main {
     z-index: 1;
 }
 
-.eyebrow {
-    font-size: 11px;
-    letter-spacing: 2.5px;
+.left-content .tag {
+    display: inline-block;
+    padding: 8px 13px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
     font-weight: 700;
-    color: #b9d2ee;
     margin-bottom: 25px;
 }
 
-.left-panel h1 {
+.left-content h1 {
     font-family: 'Manrope', sans-serif;
-    font-size: 43px;
-    line-height: 1.2;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.15;
     margin-bottom: 20px;
 }
 
-.left-panel h1 span {
-    color: #a9d5ff;
-}
-
-.left-panel p {
-    color: #d3e1ef;
+.left-content p {
+    color: rgba(255,255,255,.82);
+    line-height: 1.8;
     font-size: 14px;
-    line-height: 1.9;
-    max-width: 340px;
+    max-width: 380px;
 }
 
-.left-bottom {
+.memory {
     position: relative;
     z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #d3e1ef;
+    padding: 18px 20px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 15px;
     font-size: 12px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.92);
 }
 
-.left-bottom i {
-    font-size: 22px;
-    color: #a9d5ff;
+.memory strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: white;
 }
 
 .right-panel {
-    padding: 55px 48px;
+    padding: 55px 50px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
-.form-heading {
-    margin-bottom: 32px;
+.form-header {
+    margin-bottom: 35px;
 }
 
-.form-heading .tag {
+.form-header .small-title {
     color: var(--blue);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.8px;
+    letter-spacing: 2px;
     margin-bottom: 12px;
 }
 
-.form-heading h2 {
+.form-header h2 {
     font-family: 'Manrope', sans-serif;
-    font-size: 27px;
-    color: var(--navy);
+    font-size: 29px;
     margin-bottom: 9px;
 }
 
-.form-heading p {
-    font-size: 13px;
+.form-header p {
     color: var(--gray);
+    font-size: 13px;
     line-height: 1.6;
 }
 
-/* CAMPOS CORRIGIDOS */
-
-.field {
-    margin-bottom: 22px;
-    position: relative;
+.mode-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 5px;
+    background: #f2f4f8;
+    border-radius: 12px;
+    margin-bottom: 25px;
 }
 
-.field:focus-within {
-    z-index: 20;
+.mode-button {
+    border: none;
+    padding: 12px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--gray);
+    background: transparent;
+    transition: .2s;
+}
+
+.mode-button.active {
+    background: white;
+    color: var(--blue);
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+
+.field {
+    margin-bottom: 20px;
+    position: relative;
 }
 
 .field label {
@@ -226,12 +233,10 @@ main {
     font-size: 12px;
     font-weight: 700;
     margin-bottom: 9px;
-    color: #40536b;
 }
 
 .input-wrapper {
     position: relative;
-    width: 100%;
 }
 
 .input-wrapper > i {
@@ -239,37 +244,48 @@ main {
     left: 15px;
     top: 50%;
     transform: translateY(-50%);
-    color: #8c9bad;
+    color: #8995aa;
     font-size: 17px;
+    z-index: 2;
     pointer-events: none;
-    z-index: 1;
 }
 
-input {
+input,
+select {
     width: 100%;
     height: 51px;
     border: 1px solid var(--border);
     border-radius: 11px;
-    padding: 0 15px 0 44px;
+    padding: 0 15px 0 45px;
     outline: none;
     font-family: inherit;
     font-size: 13px;
     color: var(--text);
-    background: #fbfcfe;
+    background: white;
     transition: .2s;
 }
 
-input:focus {
+select {
+    padding-left: 15px;
+    cursor: pointer;
+}
+
+/* CORREÇÃO DO CAMPO DE SELEÇÃO */
+#studentSelect {
+    padding-left: 45px;
+}
+
+input:focus,
+select:focus {
     border-color: var(--blue);
-    background: white;
-    box-shadow: 0 0 0 4px rgba(49,95,145,.08);
+    box-shadow: 0 0 0 3px rgba(49,89,217,.09);
 }
 
 input::placeholder {
-    color: #aab4c1;
+    color: #a5afbf;
 }
 
-.suggestions {
+.suggestions-list {
     display: none;
     position: absolute;
     top: calc(100% + 6px);
@@ -278,31 +294,23 @@ input::placeholder {
     background: white;
     border: 1px solid var(--border);
     border-radius: 11px;
-    box-shadow: 0 12px 30px rgba(30,55,85,.12);
-    z-index: 30;
-    max-height: 170px;
+    box-shadow: 0 12px 30px rgba(30,55,85,.14);
+    max-height: 220px;
     overflow-y: auto;
-    padding: 5px;
-}
-
-.suggestions.active {
-    display: block;
+    z-index: 100;
 }
 
 .suggestion-item {
-    width: 100%;
-    border: none;
-    background: transparent;
-    padding: 11px 12px;
-    border-radius: 7px;
-    text-align: left;
-    font-family: inherit;
+    padding: 12px 15px;
     font-size: 12px;
-    color: var(--text);
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    color: var(--text);
+    border-bottom: 1px solid #f0f2f6;
+    transition: .15s;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
 }
 
 .suggestion-item:hover {
@@ -311,124 +319,146 @@ input::placeholder {
 }
 
 .suggestion-item i {
+    margin-right: 8px;
     color: var(--blue);
 }
 
-.no-results {
+.no-suggestions {
     padding: 13px;
-    font-size: 12px;
     color: var(--gray);
-    text-align: center;
+    font-size: 11px;
 }
 
-.helper {
+.hidden {
+    display: none;
+}
+
+.team-note {
     font-size: 10px;
     color: var(--gray);
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+.team-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+    margin-top: 12px;
+    background: #fff8e8;
+    border: 1px solid #f5dfad;
+    border-radius: 10px;
+    color: #805b12;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.team-warning i {
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+.submit-button {
+    width: 100%;
+    height: 53px;
+    border: none;
+    border-radius: 11px;
+    background: var(--blue);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
     margin-top: 8px;
 }
 
-.enter-button {
-    width: 100%;
-    height: 52px;
-    border: none;
-    border-radius: 11px;
-    background: var(--navy);
-    color: white;
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    margin-top: 7px;
-    transition: .2s;
+.submit-button:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(49,89,217,.2);
 }
 
-.enter-button:hover {
-    background: var(--blue);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(24,54,83,.18);
-}
-
-.error-message {
+.message {
     display: none;
-    background: #fff0f0;
-    border: 1px solid #f5d4d4;
-    color: #b64040;
-    padding: 11px;
+    padding: 12px;
+    margin-top: 15px;
     border-radius: 9px;
     font-size: 11px;
-    margin-bottom: 15px;
+    line-height: 1.5;
 }
 
-.error-message.show {
+.message.error {
     display: block;
+    color: var(--red);
+    background: #fff0f0;
+}
+
+.message.success {
+    display: block;
+    color: var(--green);
+    background: #eafaf4;
 }
 
 .footer {
     text-align: center;
-    padding: 20px;
-    color: #9aa6b5;
+    margin-top: 30px;
     font-size: 10px;
+    color: #a1aabc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
 }
 
-@media(max-width: 750px) {
-    header {
-        padding: 20px 6%;
-    }
+.creator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #78849a;
+    font-size: 11px;
+    font-weight: 700;
+}
 
-    .header-label {
-        font-size: 9px;
-    }
+.creator img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e4e9f2;
+}
 
-    main {
+@media (max-width: 760px) {
+    body {
         padding: 15px;
-        align-items: flex-start;
     }
 
     .container {
         grid-template-columns: 1fr;
-        max-width: 440px;
-        border-radius: 20px;
+        max-width: 480px;
     }
 
     .left-panel {
-        min-height: 220px;
         padding: 30px;
-        border-radius: 20px 20px 0 0;
+        min-height: 300px;
     }
 
-    .left-panel h1 {
+    .left-content {
+        margin: 35px 0;
+    }
+
+    .left-content h1 {
         font-size: 30px;
-        margin-bottom: 10px;
-    }
-
-    .left-panel p {
-        font-size: 12px;
-    }
-
-    .left-bottom {
-        margin-top: 20px;
     }
 
     .right-panel {
         padding: 35px 25px;
     }
 
-    .form-heading h2 {
-        font-size: 24px;
-    }
-}
-
-@media(max-width: 380px) {
-    .header-label {
-        display: none;
-    }
-
-    .left-panel h1 {
-        font-size: 27px;
-    }
-
-    .right-panel {
-        padding: 30px 20px;
+    .form-header h2 {
+        font-size: 25px;
     }
 }
 </style>
@@ -436,301 +466,348 @@ input::placeholder {
 
 <body>
 
-<header>
-    <div class="logo">
-        <div class="logo-icon">2B</div>
-        <span>A TURMA</span>
-    </div>
-    <div class="header-label">NOSSA TURMA • 2026</div>
-</header>
+<div class="container">
 
-<main>
-    <div class="container">
-
-        <section class="left-panel">
-            <div class="left-content">
-                <div class="eyebrow">BEM-VINDO À NOSSA COMUNIDADE</div>
-                <h1>Uma sala.<br>Várias histórias.<br><span>Uma só 2B.</span></h1>
-                <p>
-                    Conheça as pessoas, descubra as personalidades
-                    e relembre os momentos que fazem da nossa turma
-                    algo único.
-                </p>
-            </div>
-
-            <div class="left-bottom">
+    <section class="left-panel">
+        <div class="brand">
+            <div class="brand-icon">
                 <i class="bi bi-people-fill"></i>
-                <span>Feito para os alunos da turma 2B</span>
             </div>
-        </section>
+            <span>2B — A TURMA</span>
+        </div>
 
-        <section class="right-panel">
+        <div class="left-content">
+            <span class="tag">NOSSA HISTÓRIA</span>
+            <h1>Uma turma.<br>Mil histórias.</h1>
+            <p>
+                Um espaço para reunir pessoas, momentos,
+                lembranças e tudo aquilo que torna nossa turma única.
+            </p>
+        </div>
 
-            <div class="form-heading">
-                <div class="tag">ACESSO À TURMA</div>
-                <h2>Vamos entrar?</h2>
-                <p>Informe seu nome e sua equipe para acessar o espaço da 2B.</p>
+        <div class="memory">
+            <strong>Mais que colegas, uma história em comum.</strong>
+            “Uma turma, infinitos momentos, histórias e memórias que levaremos para sempre.”
+        </div>
+    </section>
+
+    <section class="right-panel">
+
+        <div class="form-header">
+            <div class="small-title">ACESSO DOS ALUNOS</div>
+            <h2>Bem-vindo!</h2>
+            <p>Identifique-se para acessar o espaço exclusivo da turma 2B.</p>
+        </div>
+
+        <div class="mode-buttons">
+            <button class="mode-button active" id="selectMode" type="button">
+                <i class="bi bi-list-ul"></i> Selecionar nome
+            </button>
+
+            <button class="mode-button" id="typeMode" type="button">
+                <i class="bi bi-keyboard"></i> Digitar nome
+            </button>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="field" id="selectField">
+                <label for="studentSelect">Seu nome</label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-person"></i>
+                    <select id="studentSelect">
+                        <option value="">Selecione seu nome</option>
+                    </select>
+                </div>
             </div>
 
-            <div id="errorMessage" class="error-message">
-                Confira seu nome e sua equipe.
+            <div class="field hidden" id="typeField">
+                <label for="studentName">Digite seu nome</label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-person"></i>
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Comece a digitar seu nome..."
+                        autocomplete="off"
+                    >
+                    <div id="suggestionsList" class="suggestions-list"></div>
+                </div>
             </div>
 
-            <form id="loginForm" autocomplete="off">
+            <div class="field">
+                <label for="teamSelect">Sua equipe</label>
 
-                <div class="field">
-                    <label for="studentName">Nome do aluno</label>
-
-                    <div class="input-wrapper">
-                        <i class="bi bi-person"></i>
-
-                        <input
-                            type="text"
-                            id="studentName"
-                            placeholder="Digite seu nome..."
-                            autocomplete="off"
-                        >
-
-                        <div id="nameSuggestions" class="suggestions"></div>
-                    </div>
-
-                    <div class="helper">
-                        Comece a digitar e selecione seu nome na lista.
-                    </div>
+                <div class="input-wrapper">
+                    <select id="teamSelect">
+                        <option value="">Selecione sua equipe</option>
+                        <option value="Equipe 1">Equipe 1</option>
+                        <option value="Equipe 2">Equipe 2</option>
+                        <option value="Equipe 3">Equipe 3</option>
+                        <option value="Equipe 4">Equipe 4</option>
+                        <option value="Equipe 5">Equipe 5</option>
+                        <option value="Equipe 6">Equipe 6</option>
+                    </select>
                 </div>
 
-                <div class="field">
-                    <label for="teamName">Sua equipe</label>
-
-                    <div class="input-wrapper">
-                        <i class="bi bi-people"></i>
-
-                        <input
-                            type="text"
-                            id="teamName"
-                            placeholder="Digite ou selecione sua equipe..."
-                            autocomplete="off"
-                        >
-
-                        <div id="teamSuggestions" class="suggestions"></div>
-                    </div>
-
-                    <div class="helper">
-                        Escolha uma das 6 equipes da turma.
-                    </div>
+                <div class="team-note">
+                    A equipe será preenchida automaticamente ao selecionar seu nome.
                 </div>
 
-                <button type="submit" class="enter-button">
-                    ENTRAR NA TURMA <i class="bi bi-arrow-right"></i>
-                </button>
+                <div class="team-warning">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>
+                        <strong>Atenção:</strong> selecione a equipe à qual você pertenceu
+                        no <strong>3º trimestre de 2026</strong>. Não escolha uma equipe
+                        de outro trimestre.
+                    </span>
+                </div>
+            </div>
 
-            </form>
-        </section>
+            <button class="submit-button" type="submit">
+                Entrar na turma <i class="bi bi-arrow-right"></i>
+            </button>
 
-    </div>
-</main>
+            <div id="message" class="message"></div>
+        </form>
 
-<footer class="footer">
-    © 2026 • 2B — A TURMA • Todos os momentos fazem parte da nossa história.
-</footer>
+        <div class="footer">
+            <div>2B — A TURMA • COLÉGIO SESI</div>
+
+        
+
+    </section>
+</div>
 
 <script>
-const alunos = [
-    "Alexandre Rolim",
-    "Gabriel Pacheco Borges",
-    "Luisa Carlotto",
-    "Mirella Grubel",
-    "Heloise Andrade",
-    "Arthur Antonio Perussolo dos Santos",
-    "Julia Bonato",
-    "Felipe Ceciliano",
-    "Ticiane Cheva",
-    "Fabio Fecher dos Martires",
-    "Lucas Gabriel",
-    "Ester Gabriela da Silva",
-    "Iara Maria Garrett Bernardes",
-    "Gabriely Garvao",
-    "Leticia Kuchaki",
-    "Vitor Loffler",
-    "Caio Matos",
-    "Enzo Maurício",
-    "Gustavo Mayer Bach",
-    "Lucas Mello",
-    "Kaio Mocellin",
-    "Daniel Nunes",
-    "Leonardo Paizani",
-    "Paula Pereira Corá",
-    "Mateus Perin",
-    "Giulia Portella Veiga",
-    "Davi Robes",
-    "Beatriz Suntak Ferreira",
-    "Guilherme Timoteo da Silva",
-    "Nikolas de Paula",
-    "Isabella Wojakevicz",
-    "Luiz Felipe Zampier",
-    "Lucas Welber"
-];
+const equipes = {
+    "Gabriel Pacheco Borges": "Equipe 1",
+    "Daniel Nunes": "Equipe 1",
+    "Guilherme Timoteo da Silva": "Equipe 1",
+    "Davi Robes": "Equipe 1",
 
-const equipes = [
-    "Equipe 1",
-    "Equipe 2",
-    "Equipe 3",
-    "Equipe 4",
-    "Equipe 5",
-    "Equipe 6"
-];
+    "Isabella Wojakevicz": "Equipe 2",
+    "Paula Pereira Corá": "Equipe 2",
+    "Gustavo Mayer Bach": "Equipe 2",
+    "Caio Matos": "Equipe 2",
+    "Ester Gabriela da Silva": "Equipe 2",
 
-const studentInput = document.getElementById("studentName");
-const teamInput = document.getElementById("teamName");
-const nameSuggestions = document.getElementById("nameSuggestions");
-const teamSuggestions = document.getElementById("teamSuggestions");
-const errorMessage = document.getElementById("errorMessage");
+    "Vitor Loffler": "Equipe 3",
+    "Arthur Antonio Perussolo dos Santos": "Equipe 3",
+    "Lucas Mello": "Equipe 3",
+    "Heloise Andrade": "Equipe 3",
+    "Gabriely Garvao": "Equipe 3",
+    "Lucas Gabriel": "Equipe 3",
+
+    "Mirella Grubel": "Equipe 4",
+    "Alexandre Rolim": "Equipe 4",
+    "Enzo Maurício": "Equipe 4",
+    "Luisa Carlotto": "Equipe 4",
+    "Endrio Vinicius Cardoso": "Equipe 4",
+    "Ticiane Cheva": "Equipe 4",
+
+    "Beatriz Suntak Ferreira": "Equipe 5",
+    "Kaio Mocellin": "Equipe 5",
+    "Felipe Ceciliano": "Equipe 5",
+    "Luiz Felipe Zampier": "Equipe 5",
+    "Fabio Fecher dos Martires": "Equipe 5",
+    "Julia Bonato": "Equipe 5",
+
+    "Leonardo Paizani": "Equipe 6",
+    "Leticia Kuchaki": "Equipe 6",
+    "Giulia Portella Veiga": "Equipe 6",
+    "Mateus Perin": "Equipe 6",
+    "Iara Maria Garrett Bernardes": "Equipe 6",
+    "Nikolas de Paula": "Equipe 6"
+};
+
+const alunos = Object.keys(equipes);
+
+const selectMode = document.getElementById("selectMode");
+const typeMode = document.getElementById("typeMode");
+
+const selectField = document.getElementById("selectField");
+const typeField = document.getElementById("typeField");
+
+const studentSelect = document.getElementById("studentSelect");
+const studentName = document.getElementById("studentName");
+const teamSelect = document.getElementById("teamSelect");
+
+const suggestionsList = document.getElementById("suggestionsList");
+const message = document.getElementById("message");
+
+let modoAtual = "select";
 
 function normalizar(texto) {
-    return texto.normalize("NFD")
+    return texto
+        .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim()
         .toLowerCase();
 }
 
-function mostrarSugestoes(input, container, lista, tipo) {
-    const busca = normalizar(input.value);
+function encontrarAluno(nome) {
+    return alunos.find(aluno =>
+        normalizar(aluno) === normalizar(nome)
+    );
+}
 
-    container.innerHTML = "";
+function mostrarMensagem(texto, tipo) {
+    message.textContent = texto;
+    message.className = "message " + tipo;
+}
 
-    const resultados = busca
-        ? lista.filter(item => normalizar(item).includes(busca))
-        : lista;
+function limparMensagem() {
+    message.textContent = "";
+    message.className = "message";
+}
 
-    if (resultados.length === 0) {
-        container.innerHTML =
-            '<div class="no-results">Nenhuma opção encontrada.</div>';
+alunos.forEach(nome => {
+    const option = document.createElement("option");
+    option.value = nome;
+    option.textContent = nome;
+    studentSelect.appendChild(option);
+});
 
-        container.classList.add("active");
+function trocarModo(modo) {
+    modoAtual = modo;
+    limparMensagem();
+    suggestionsList.style.display = "none";
+
+    if (modo === "select") {
+        selectField.classList.remove("hidden");
+        typeField.classList.add("hidden");
+
+        selectMode.classList.add("active");
+        typeMode.classList.remove("active");
+
+        studentName.value = "";
+    } else {
+        selectField.classList.add("hidden");
+        typeField.classList.remove("hidden");
+
+        typeMode.classList.add("active");
+        selectMode.classList.remove("active");
+
+        studentSelect.value = "";
+    }
+
+    teamSelect.value = "";
+}
+
+selectMode.addEventListener("click", () => trocarModo("select"));
+typeMode.addEventListener("click", () => trocarModo("type"));
+
+studentSelect.addEventListener("change", function() {
+    teamSelect.value = equipes[this.value] || "";
+    limparMensagem();
+});
+
+studentName.addEventListener("input", function() {
+    const busca = normalizar(this.value);
+
+    suggestionsList.innerHTML = "";
+    limparMensagem();
+
+    if (!busca) {
+        suggestionsList.style.display = "none";
+        teamSelect.value = "";
         return;
     }
 
-    resultados.slice(0, 10).forEach(item => {
-        const botao = document.createElement("button");
+    const encontrados = alunos.filter(nome =>
+        normalizar(nome).includes(busca)
+    );
 
-        botao.type = "button";
-        botao.className = "suggestion-item";
+    if (encontrados.length === 0) {
+        suggestionsList.innerHTML =
+            '<div class="no-suggestions">Nenhum aluno encontrado.</div>';
 
-        const icone = document.createElement("i");
-        icone.className = tipo === "aluno"
-            ? "bi bi-person-circle"
-            : "bi bi-people-fill";
+        suggestionsList.style.display = "block";
+        teamSelect.value = "";
+        return;
+    }
+
+    encontrados.forEach(nome => {
+        const item = document.createElement("div");
+
+        item.className = "suggestion-item";
+        item.innerHTML = '<i class="bi bi-person-circle"></i>';
 
         const texto = document.createElement("span");
-        texto.textContent = item;
+        texto.textContent = nome;
 
-        botao.appendChild(icone);
-        botao.appendChild(texto);
+        item.appendChild(texto);
 
-        botao.addEventListener("mousedown", function(event) {
-            event.preventDefault();
-
-            input.value = item;
-            container.classList.remove("active");
-            errorMessage.classList.remove("show");
+        item.addEventListener("click", () => {
+            studentName.value = nome;
+            teamSelect.value = equipes[nome];
+            suggestionsList.style.display = "none";
+            limparMensagem();
         });
 
-        container.appendChild(botao);
+        suggestionsList.appendChild(item);
     });
 
-    container.classList.add("active");
-}
+    suggestionsList.style.display = "block";
 
-studentInput.addEventListener("input", function() {
-    mostrarSugestoes(
-        studentInput,
-        nameSuggestions,
-        alunos,
-        "aluno"
-    );
+    const alunoExato = encontrarAluno(this.value);
+
+    if (alunoExato) {
+        teamSelect.value = equipes[alunoExato];
+    } else {
+        teamSelect.value = "";
+    }
 });
 
-teamInput.addEventListener("input", function() {
-    mostrarSugestoes(
-        teamInput,
-        teamSuggestions,
-        equipes,
-        "equipe"
-    );
-});
-
-studentInput.addEventListener("focus", function() {
-    teamSuggestions.classList.remove("active");
-
-    mostrarSugestoes(
-        studentInput,
-        nameSuggestions,
-        alunos,
-        "aluno"
-    );
-});
-
-teamInput.addEventListener("focus", function() {
-    nameSuggestions.classList.remove("active");
-
-    mostrarSugestoes(
-        teamInput,
-        teamSuggestions,
-        equipes,
-        "equipe"
-    );
-});
-
-/* Fecha a lista quando o usuário sai do campo */
-studentInput.addEventListener("blur", function() {
-    setTimeout(() => {
-        nameSuggestions.classList.remove("active");
-    }, 120);
-});
-
-teamInput.addEventListener("blur", function() {
-    setTimeout(() => {
-        teamSuggestions.classList.remove("active");
-    }, 120);
-});
-
-/* Fecha as sugestões ao clicar fora */
 document.addEventListener("click", function(event) {
-    if (!event.target.closest("#studentName") &&
-        !event.target.closest("#nameSuggestions")) {
-        nameSuggestions.classList.remove("active");
-    }
-
-    if (!event.target.closest("#teamName") &&
-        !event.target.closest("#teamSuggestions")) {
-        teamSuggestions.classList.remove("active");
+    if (!typeField.contains(event.target)) {
+        suggestionsList.style.display = "none";
     }
 });
 
-/* Login */
 document.getElementById("loginForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const nome = alunos.find(item =>
-        normalizar(item) === normalizar(studentInput.value)
-    );
+    let nome = modoAtual === "select"
+        ? studentSelect.value
+        : studentName.value;
 
-    const equipe = equipes.find(item =>
-        normalizar(item) === normalizar(teamInput.value)
-    );
+    const equipeSelecionada = teamSelect.value;
+    const alunoEncontrado = encontrarAluno(nome);
 
-    if (!nome || !equipe) {
-        errorMessage.textContent =
-            "Confira o nome e selecione uma das seis equipes.";
-
-        errorMessage.classList.add("show");
+    if (!nome.trim()) {
+        mostrarMensagem("Por favor, informe seu nome.", "error");
         return;
     }
 
-    sessionStorage.setItem("aluno2B", nome);
-    sessionStorage.setItem("equipe2B", equipe);
+    if (!alunoEncontrado) {
+        mostrarMensagem("Nome não encontrado. Escolha um dos alunos sugeridos.", "error");
+        return;
+    }
 
-    window.location.href = "inicio.html";
+    const equipeCorreta = equipes[alunoEncontrado];
+
+    if (!equipeSelecionada) {
+        mostrarMensagem("Selecione sua equipe.", "error");
+        return;
+    }
+
+    if (equipeSelecionada !== equipeCorreta) {
+        mostrarMensagem("A equipe selecionada não corresponde ao seu cadastro. Confira seu nome.", "error");
+        return;
+    }
+
+    sessionStorage.setItem("aluno2B", alunoEncontrado);
+    sessionStorage.setItem("equipe2B", equipeCorreta);
+
+    mostrarMensagem("Acesso confirmado! Redirecionando...", "success");
+
+    setTimeout(() => {
+        window.location.href = "inicio.html";
+    }, 500);
 });
 </script>
 
